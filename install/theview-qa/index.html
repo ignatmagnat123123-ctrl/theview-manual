@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Установка · TheView_QA</title><link rel="stylesheet" href="../../collection.css"></head>
+<body data-variant="3"><main class="installCard">
+<a href="../../#install">← Все скиллы</a>
+<p>Обычные · 1.0.1</p>
+<h1>TheView_QA</h1>
+<p>Скопируйте запрос и отправьте его в Codex на нужном компьютере. Нужен доступ к закрытому репозиторию студии на GitHub.</p>
+<blockquote>Установи или обнови только TheView_QA без установки GPT Hub. Проверь компоненты, добавь недостающие обязательные и проверь вызов $theview-qa. https://ignatmagnat123123-ctrl.github.io/theview-manual/install/theview-qa/</blockquote>
+<button class="copyPrompt" type="button">Скопировать для Codex</button>
+<p>Для установки откройте <a href="https://github.com/ignatmagnat123123-ctrl/studio-instructions/blob/main/install.md">инструкцию студии на GitHub</a> и выберите актуальный пакет <code>theview-qa</code> из каталога по этим правилам.</p>
+</main><script>
+document.querySelector('button').onclick=async function(){
+  const p=document.querySelector('blockquote')
+  try{await navigator.clipboard.writeText(p.textContent);this.textContent='Скопировано'}
+  catch{getSelection().selectAllChildren(p);this.textContent='Скопируйте выделенный текст'}
+}
+</script></body></html>

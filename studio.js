@@ -30,11 +30,11 @@ const modelMarks={
  chat:'<path d="M7 3.5h10a4.5 4.5 0 0 1 4.5 4.5v6a4.5 4.5 0 0 1-4.5 4.5H10L5 22v-4a4.5 4.5 0 0 1-2.5-4V8A4.5 4.5 0 0 1 7 3.5Z"/><path d="M7.5 9h9m-9 4h6"/>'
 }
 const modelType=key=>'<svg class="modelType" role="img" aria-label="'+modelTypes[key]+'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+modelMarks[key]+'</svg>'
-const paths={search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',models:'M3 7l9-5 9 5-9 5z M3 12l9 5 9-5M3 17l9 5 9-5',instructions:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14',connections:'M14 9a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2M10 15a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2',tools:'M4 20l-2-2 12-12 3 3L5 21zM16 3h6m-3-3v6M4 5h4M6 3v4m9 10h6m-3-3v6',up:'M5 19 19 5M6 5h13v13',next:'M4 12h16M13 5l7 7-7 7',back:'M20 12H4M11 5l-7 7 7 7',close:'M5 5l14 14M19 5 5 19',save:'M6 3h12v18l-6-4-6 4z',done:'M4 12l6 6 10-12',grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',list:'M3 5h18M3 12h18M3 19h18',play:'M6 3l14 9-14 9z',copy:'M9 8h11v13H9zM5 16H3V3h11v2',down:'M4 9l8 8 8-8',photo:'M2 4h20v16H2zM2 17l7-7 6 6 4-4 3 3',pin:'M12 21v-6m-6 0h12l-3-5V4h1V3H8v1h1v6z'}
+const paths={install:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',models:'M3 7l9-5 9 5-9 5z M3 12l9 5 9-5M3 17l9 5 9-5',instructions:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 1v14',connections:'M14 9a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2M10 15a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2',tools:'M4 20l-2-2 12-12 3 3L5 21zM16 3h6m-3-3v6M4 5h4M6 3v4m9 10h6m-3-3v6',up:'M5 19 19 5M6 5h13v13',next:'M4 12h16M13 5l7 7-7 7',back:'M20 12H4M11 5l-7 7 7 7',close:'M5 5l14 14M19 5 5 19',save:'M6 3h12v18l-6-4-6 4z',done:'M4 12l6 6 10-12',grid:'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',list:'M3 5h18M3 12h18M3 19h18',play:'M6 3l14 9-14 9z',copy:'M9 8h11v13H9zM5 16H3V3h11v2',down:'M4 9l8 8 8-8',photo:'M2 4h20v16H2zM2 17l7-7 6 6 4-4 3 3',pin:'M12 21v-6m-6 0h12l-3-5V4h1V3H8v1h1v6z'}
 const ic=(k,size=18)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const num=i=>String(i).padStart(2,'0')
-const nav={instructions:'Skills Instruction',models:'Actual Models',tools:'Weave Tools'}
+const nav={instructions:'Skills Instruction',install:'Установка',models:'Actual Models',tools:'Weave Tools'}
 if(showSettings)nav.connections='Settings'
 const book=guide.skills.find(x=>x.manual)
 const labels=['Разбор ТЗ','Подбор мебели','Изготовление','Текстурирование','Согласование','Оптимизация','Расстановка','Итоговый отчёт']
@@ -504,6 +504,57 @@ function skillOverview(skill){
   else panel.scrollIntoView({block:'start'})
  }
 }
+async function installIndex(){
+ app.innerHTML=`<div class="sageHeading"><div><small>Установка без GPT Hub</small><h1>Скиллы для Codex</h1>
+ <p>Нажмите «Для Codex» и отправьте скопированный запрос в чат. Чтобы поделиться с коллегой, скопируйте ссылку. Для установки нужен доступ к GitHub студии.</p></div></div>
+ <div class="sageFilters"><label>${ic('search',19)}<input type="search" aria-label="Поиск скиллов" placeholder="Найти скилл"></label>
+ <div class="sageTabs"><button aria-pressed="true" data-group="all">Все</button><button aria-pressed="false" data-group="astra">Astra 6.3</button><button aria-pressed="false" data-group="classic">Обычные</button></div></div>
+ <div class="installList" aria-live="polite">Загрузка…</div>`
+ const list=$('.installList'),field=$('.sageFilters input'),tabs=$$('.sageTabs button')
+ let rows,group='all'
+ try{
+  const res=await fetch('./install/catalog.json',{cache:'no-cache'})
+  if(!res.ok)throw Error()
+  rows=await res.json()
+  if(!Array.isArray(rows)||!rows.length)throw Error()
+ }catch{
+  list.innerHTML='<p>Не удалось загрузить список. <button>Повторить</button></p>'
+  list.querySelector('button').onclick=installIndex
+  return
+ }
+ if(!list.isConnected)return
+ const normalize=s=>s.toLowerCase().replace(/[^\p{L}\d]+/gu,'')
+ function draw(){
+  const q=normalize(field.value)
+  list.innerHTML=['astra','classic'].map(key=>{
+   if(group!=='all' && group!==key)return ''
+   const matches=rows.filter(r=>r.edition===key && normalize(r.title+' '+r.id).includes(q))
+   if(!matches.length)return ''
+   return `<section><h2>${key==='astra'?'Astra 6.3':'Обычные'} <small>${matches.length}</small></h2>`+
+    matches.map(({id,title,version})=>`<div class="installRow">
+     <a href="./install/${encodeURIComponent(id)}/">${esc(title)}<small>$${esc(id)}</small></a>
+     <span>${esc(version)}</span>
+     <button data-share aria-label="Скопировать ссылку на ${esc(title)}" title="Скопировать ссылку">${ic('connections',16)} Ссылка</button>
+     <button class="copyPrompt" aria-label="Скопировать запрос для Codex — ${esc(title)}">${ic('copy',16)} Для Codex</button>
+    </div>`).join('')+'</section>'
+  }).join('')||'<p>Скиллов по этому запросу нет.</p>'
+ }
+ list.onclick=async e=>{
+  const button=e.target.closest('button')
+  if(!button)return
+  const a=button.parentElement.querySelector('a'),link=button.hasAttribute('data-share')
+  const value=link?a.href:'Установи или обнови только '+a.firstChild.textContent+' без установки GPT Hub. Проверь компоненты, добавь недостающие обязательные и проверь вызов '+a.querySelector('small').textContent+'. '+a.href
+  try{await navigator.clipboard.writeText(value);notify(link?'Ссылка скопирована':'Запрос скопирован. Вставьте его в Codex.')}
+  catch{window.prompt('Скопируйте текст',value)}
+ }
+ field.oninput=draw
+ tabs.forEach(b=>b.onclick=()=>{
+  group=b.dataset.group
+  tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+  draw()
+ })
+ draw()
+}
 function home(){
  let html='',bind=()=>{}
  if(v===1){
@@ -693,7 +744,7 @@ function page(){
   if(!showSettings&&location.hash==='#connections')history.replaceState(null,'','#instructions')
   current=v===3&&['#hub','#furniture','#materials','#a100','#vibe','#upscale','#qa'].includes(location.hash)?'instructions':Object.hasOwn(nav,location.hash.slice(1))?location.hash.slice(1):startPage||'instructions'
   app.dataset.page=current
-  current==='instructions'?home():catalog()
+  current==='instructions'?home():current==='install'?installIndex():catalog()
   document.title='THE VIEW · '+nav[current]
   if(startPage)document.getElementById('preview')?.remove()
   window.scrollTo(0,0)

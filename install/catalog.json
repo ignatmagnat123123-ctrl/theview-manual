@@ -1,0 +1,104 @@
+[
+  {
+    "id": "theview-a100-house",
+    "title": "TheView_A100_Astra_6.3_House",
+    "version": "1.0.2",
+    "edition": "astra"
+  },
+  {
+    "id": "theview-a100-land",
+    "title": "TheView_A100_Astra_6.3_Land",
+    "version": "1.0.2",
+    "edition": "astra"
+  },
+  {
+    "id": "theview-a100-maf",
+    "title": "TheView_A100_Astra_6.3_MAF",
+    "version": "1.0.2",
+    "edition": "astra"
+  },
+  {
+    "id": "theview-furniture",
+    "title": "TheView_Furniture",
+    "version": "2.2.4",
+    "edition": "classic"
+  },
+  {
+    "id": "theview-furniture-astra-63",
+    "title": "TheView_Furniture_Astra_6.3",
+    "version": "2.2.7",
+    "edition": "astra"
+  },
+  {
+    "id": "theview-greenery",
+    "title": "TheView_Greenery",
+    "version": "2.0.4",
+    "edition": "classic"
+  },
+  {
+    "id": "theview-materials",
+    "title": "TheView_Materials",
+    "version": "1.9.6",
+    "edition": "classic"
+  },
+  {
+    "id": "theview-materials-astra-63",
+    "title": "TheView_Materials_Astra_6.3",
+    "version": "1.9.15",
+    "edition": "astra"
+  },
+  {
+    "id": "theview-qa",
+    "title": "TheView_QA",
+    "version": "1.0.1",
+    "edition": "classic"
+  },
+  {
+    "id": "theview-qa-astra-63",
+    "title": "TheView_QA_Astra_6.3",
+    "version": "1.0.1",
+    "edition": "astra"
+  },
+  {
+    "id": "theview-regional-upscale",
+    "title": "TheView_Regional_Upscale",
+    "version": "1.0.6",
+    "edition": "classic"
+  },
+  {
+    "id": "theview-regional-upscale-astra-63",
+    "title": "TheView_Regional_Upscale_Astra_6.3",
+    "version": "1.0.6",
+    "edition": "astra"
+  },
+  {
+    "id": "theview-singlefamily",
+    "title": "TheView_SingleFamily",
+    "version": "1.0.4",
+    "edition": "classic"
+  },
+  {
+    "id": "theview-singlefamily-astra-63",
+    "title": "TheView_SingleFamily_Astra_6.3",
+    "version": "1.0.4",
+    "edition": "astra"
+  },
+  {
+    "id": "theview-task-creator",
+    "title": "TheView_Task_Creator",
+    "version": "1.14.1",
+    "edition": "classic"
+  },
+  {
+    "id": "vibe-animations",
+    "title": "TheView_Vibe_Animation",
+    "version": "3.2.10",
+    "edition": "classic"
+  },
+  {
+    "id": "theview-vibe-animation-astra-63",
+    "title": "TheView_Vibe_Animation_Astra_6.3",
+    "version": "3.3.2",
+    "edition": "astra"
+  }
+]
