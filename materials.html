@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheView_Materials_Astra_6.3 · Skills Instruction</title>
+<base href="./materials/">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="../lesson.css">
+<link rel="stylesheet" href="../quiet.css">
+<link rel="stylesheet" href="../collection.css">
+
+</head>
+<body class="reader materialsReader" data-variant="3">
+<header>
+ <div class="bar">
+  <a class="brand" target="_top" href="../app.html?v=3#materials"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>TheView_<wbr>Materials_<wbr>Astra_6.3</span></a>
+  <time class="created" datetime="2026-12-18">Создано 18 декабря 2026 г.</time>
+  <nav class="links" aria-label="Справка"><a href="#setup">Установка</a><a href="#launch">Запуск из GPT Hub</a></nav>
+  <button id="focusMode" aria-pressed="false" aria-label="Режим чтения"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Режим чтения</span></button>
+ </div>
+ <div id="route" hidden>
+  <nav id="flow" aria-label="Полный цикл"></nav>
+  <div id="roleKey" aria-label="Кто участвует"></div>
+  <select id="mobileSteps" aria-label="Перейти к этапу"><option value="">Выбрать этап полного цикла</option></select>
+ </div>
+</header>
+<main id="steps"></main>
+<dialog><button>Закрыть ×</button><img alt=""><p></p></dialog>
+<script src="manual.js"></script>
+<script>
+// Keep chapter links on this page while images and the form use the manual's base URL.
+;(()=>{
+ const here=new URL(location.href)
+ here.hash=''
+ const localize=root=>root.querySelectorAll('a[href^="#"]').forEach(a=>a.href=here.href+a.hash)
+ localize(document)
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]')
+  if(link)link.href=here.href+link.hash
+ },true)
+ document.querySelectorAll('#steps>section').forEach(section=>{
+  const top=document.createElement('div')
+  top.className='chapterTitle'
+  top.append(section.querySelector('.kicker'),section.querySelector('h1'))
+  section.prepend(top)
+ })
+ const focus=document.getElementById('focusMode')
+ focus.onclick=()=>{
+  const active=document.body.classList.toggle('reading')
+  focus.setAttribute('aria-pressed',String(active))
+  focus.querySelector('span').textContent=active?'Вернуть меню':'Режим чтения'
+  scrollTo(0,0)
+ }
+})()
+</script>
+</body>
+</html>

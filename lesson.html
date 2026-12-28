@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheView_Furniture_Astra_6.3 · Skills Instruction</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fafaf8;color:#21231f;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid #e4e6e1}
+.bar,#flow,main{width:91%;max-width:1180px;margin:auto}
+.bar,.brand,.links,.row,.foot,.views,.legend,.handoff{display:flex;align-items:center;gap:12px}
+.bar,.row,.foot{justify-content:space-between}
+.bar{min-height:64px;border-bottom:1px solid #ededeb}
+.brand{font-weight:650;letter-spacing:-.3px}
+.brand img{width:48px}
+.links{gap:20px;font-size:14px}
+a{color:inherit;text-underline-offset:4px}
+.brand,.links a,#flow a,.foot a{text-decoration:none}
+a:hover,.links [aria-current],summary:hover{color:#a03915}
+:focus-visible{outline:2px solid #bb4620;outline-offset:2px}
+#flow{display:grid;grid-template-columns:repeat(8,1fr);padding:14px 0 12px}
+#flow a{display:grid;justify-items:center;position:relative;gap:5px;font-size:14px;font-weight:600;color:#565b55}
+#flow a:not(:last-child):after{content:"";position:absolute;top:17px;left:calc(50% + 24px);width:calc(100% - 48px);height:1px;background:#d9dcd4}
+#flow span:first-child{border-radius:50%;display:grid;place-items:center;width:36px;height:36px;background:#f1f2ee;color:#50564f;font-size:15px;font-variant-numeric:tabular-nums}
+#flow a:hover span:first-child{background:#fbe6db}
+#flow a[aria-current] span:first-child{background:#b5421b;color:white}
+#flow a[aria-current],#flow a:hover{color:#a03915}
+#flow b{font-weight:inherit}
+.role{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:6px;white-space:nowrap;font-size:12px;line-height:1.4;font-weight:600}
+.role.user{background:#fbe6db;color:#923411}
+.role.ask{background:#f1f2ee;color:#4b514c}
+.role.auto{background:#eaf6ed;color:#246448}
+.role svg{width:15px;height:15px}
+.role small{font-size:inherit}
+#roleKey{display:none}
+@media(min-width:881px) and (max-width:1050px){.role{font-size:11px;padding:3px 4px;gap:2px}}
+#mobileSteps{display:none}
+@media(min-width:881px) and (max-height:800px){
+main{padding-top:16px}
+.columns{margin-top:14px}
+.messages,.example{padding:16px}
+.foot{margin-top:12px;padding-top:12px}
+.action{margin-bottom:14px}
+}
+main{padding:30px 0 45px}
+h1:focus,h2:focus{outline:none}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-size:clamp(29px,3vw,40px);font-weight:600;letter-spacing:-1.3px;line-height:1.13}
+h3{font-size:18px;font-weight:600}
+p{margin:10px 0}
+section{min-width:0;overflow-wrap:anywhere}
+main>section{max-width:840px;margin:auto}
+.kicker{font-size:14px;font-weight:600;color:#a03915;margin:0 0 7px}
+.columns{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(26px,4vw,60px);margin-top:22px;align-items:start}
+.columns>div{min-width:0}
+.action{margin:0 0 22px;font-size:18px;line-height:1.42}
+.action a{color:#a03915;font-weight:600}
+.messages,.example,main>section{padding:22px;background:white;border:1px solid #e4e6e1;border-radius:15px}
+.views,.legend,.handoff,.row{flex-wrap:wrap}
+.views,.legend{gap:6px;margin:12px 0}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #dadcd6;border-radius:8px;min-height:40px;padding:8px 13px;font-size:14px;font-weight:600}
+button:hover{border-color:#bb4620}
+[aria-pressed=true],.copy,.foot a:last-child{background:#21231f;color:white;border-color:#21231f}
+.prompt{font-size:16px;line-height:1.52;overflow-wrap:anywhere;margin:0;padding:14px 16px;background:white;border:1px solid #dedbd5;border-radius:14px 14px 3px 14px;cursor:text;user-select:all}
+.prompt b{font-weight:600}
+.hint,.sources,.feedback,figcaption,.meta,caption{color:#676c69;font-size:14px}
+.feedback{color:#246448}
+.messages .hint{margin:8px 0 0}
+.example h3{margin-bottom:6px}
+.example p{margin:0 0 14px}
+.example figure,.screen,#version figure{border-radius:10px;overflow:hidden;border:1px solid #e4e6e1}
+.shot{display:block;width:100%;border:0;padding:0;cursor:zoom-in;background:#f7f7f5}
+.shot img{display:block;width:100%;object-fit:contain}
+.example .shot img{max-height:290px}
+figcaption{padding:10px 12px;background:white}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pair img{aspect-ratio:1}
+.list{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+.list td,.list th{padding:10px 7px;border-bottom:1px solid #e4e6e1}
+.list th{background:#fafaf8}
+caption{text-align:left;padding-bottom:8px}
+details{margin-top:15px;border-top:1px solid #e4e6e1}
+summary{cursor:pointer;font-weight:600;padding:14px 0 4px}
+.brief label{display:flex;gap:9px;padding:6px 0;align-items:start;cursor:pointer}
+.brief input{width:18px;height:18px;accent-color:#246448;flex-shrink:0}
+.foot{margin-top:24px;padding-top:18px;border-top:1px solid #dadcd6;font-weight:600}
+.foot a:last-child{padding:12px 18px;border-radius:9px;text-align:right}
+.foot a:last-child:hover,.copy:hover{background:#444841}
+.screen{position:relative;margin:15px 0}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#21231f;color:white;border:2px solid white;box-shadow:0 1px 5px #0005;border-radius:50%;min-height:0;width:30px;height:30px;padding:0}
+.pin[aria-pressed=true]{background:#bb4620;box-shadow:0 0 0 5px #df5b3040}
+main>section h3,main>section .row,.handoff{margin-top:20px}
+.row h3{margin:0}
+main>section h2{margin-bottom:16px}
+select{display:block;max-width:100%;margin:8px 0}
+dialog{border:none;border-radius:12px;max-width:95vw}
+dialog img{display:block;max-width:85vw;max-height:74vh;margin:auto}
+dialog button{display:block;margin:0 0 10px auto}
+dialog::backdrop{background:#12150ecc}
+@media(max-width:1050px){#flow b{font-size:12px}.links{gap:12px}.columns{gap:18px}.messages,.example{padding:16px}}
+@media(max-width:880px){
+#flow .role small{display:none}
+#flow .role{padding:3px 6px}
+#roleKey{display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:6px}
+#roleKey .role{font-size:11px;padding:2px 4px;gap:2px}
+#roleKey small{font-size:inherit}
+.columns{grid-template-columns:1fr}
+#flow b{display:none}
+#mobileSteps{display:block;width:92%;margin:0 auto 6px;min-height:32px;padding:4px 8px;background:#fafaf8}
+.kicker{display:none}
+#flow a:not(:last-child):after{left:calc(50% + 19px);width:calc(100% - 38px)}
+.bar{flex-direction:column;align-items:stretch;gap:7px;padding:8px 0}
+.brand{font-size:15px}.brand img{width:34px}
+.links{justify-content:space-between;font-size:13px}
+#flow{padding:9px 0}
+main{padding-top:18px}
+}
+@media(max-width:540px){
+main,.bar,#flow{width:92%}
+.links{font-size:12px;gap:5px}
+#flow span:first-child{width:30px;height:30px;font-size:13px}
+#flow a:not(:last-child):after{top:15px;left:calc(50% + 16px);width:calc(100% - 32px)}
+.action{font-size:16px;margin-bottom:14px}.columns{margin-top:14px}
+main>section,.messages,.example{padding:14px}
+.row{gap:8px}.row h3{font-size:16px}
+.pin{width:22px;height:22px;font-size:12px}
+.foot{font-size:14px}.foot a:last-child{padding:10px 12px;max-width:70%}
+.list{font-size:13px}.list td,.list th{padding:6px}
+}
+@media(max-height:500px){#mobileSteps{display:none}header{position:static}}
+.decision{margin-top:18px}
+.yourAction{border:0;border-left:5px solid #ffab70;border-radius:0 12px 12px 0;background:#fff5ec;padding:16px 18px}
+.yourAction h3{color:#8e3915}
+.yourAction .action{margin:6px 0 14px;font-size:16px}
+.yourAction .request{border-top:1px solid #f3d9c6;padding-top:12px}
+.request>.row:first-child{margin-bottom:10px}
+.request>.row:first-child h3{margin:0;color:#8e3915;font-size:16px}
+.request .copy{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 12px}
+.request .copy::before{content:"";width:10px;height:12px;border:1.5px solid;border-radius:2px;box-shadow:-3px -3px 0 -1px #21231f,-3px -3px 0 0 currentColor}
+.request .feedback:not(:empty){margin-top:8px}
+.request .textures{margin:0 0 12px}
+.yourAction p:last-child{margin-bottom:0}
+.searchSteps{padding-left:20px;margin:6px 0 18px}
+.searchSteps li{margin:6px 0}
+@media(max-width:540px){.yourAction{padding:12px}}
+.decision p{margin:6px 0}
+.forms{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:600}
+.forms a,.decision a{color:#953d1a}
+.request:not(.yourAction > .request){margin-top:16px;padding:14px;border-left:5px solid #ffab70;background:#fff5ec;border-radius:0 12px 12px 0}
+.tripo{margin-top:16px}
+.follow .prompt{margin-bottom:0}
+.startNotes{margin-top:16px;font-size:14px;color:#565b55}
+.startNotes p{margin:8px 0}
+.list{margin-bottom:12px}
+.files dt{font-weight:600;margin-top:14px}
+.files dd{margin:3px 0 0;color:#565b55}
+#steps ol{padding-left:22px}
+#steps li{margin:8px 0}
+#step2 .example .shot img{max-height:430px}
+
+.modes{display:flex;padding:4px;gap:3px;background:#f1f2ee;border-radius:11px}
+.modes a{flex:1 0 auto;padding:10px 14px;text-decoration:none;text-align:center;border-radius:8px;font-size:14px;font-weight:600;line-height:1.25}
+.modes a:hover{background:#fff}
+.modes a[aria-current]{background:#21231f;color:white}
+.standalone .shot img{max-height:380px}
+.standalone ol{padding-left:20px}
+.standalone li{margin:8px 0}
+#route[hidden]{display:none}
+@media(max-width:1150px){
+.bar{display:grid;grid-template-columns:1fr auto;padding:8px 0;gap:8px}
+.modes{grid-column:1/-1;grid-row:2}
+.modes a{flex:1 1 0;padding:8px 5px}
+}
+@media(max-width:640px){
+.bar{grid-template-columns:1fr}
+.modes{grid-row:3}
+.brand,.links{justify-content:center}
+.links{gap:20px}
+.modes a{font-size:13px;display:grid;place-items:center;padding:6px 3px}
+}
+.chairDemo .play{color:#953d1a;background:#fff5ec;border-color:#ffc59e}
+.compare,.chairs,.tools{display:grid;gap:8px;margin-top:16px}
+.compare{grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;font-weight:600}
+.compare img{display:block;width:100%;height:clamp(145px,16vw,216px);object-fit:contain;border:1px solid #e4e6e1;border-radius:10px;margin-top:6px}
+.chairs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chairs button{padding:5px 2px;color:#21231f;position:relative;font-size:13px}
+.chairs img{width:100%;height:76px;object-fit:contain;display:block}
+.chairs small{display:block;font-weight:400;color:#676c69}
+.chairs [aria-pressed=true]{border-color:#386742;box-shadow:0 0 0 2px #386742;background:white}
+.chairs [aria-pressed=true]:after{content:"✓";position:absolute;top:3px;right:3px;background:#386742;color:white;width:20px;line-height:20px;border-radius:50%}
+.tools{grid-template-columns:minmax(0,1fr) auto}
+.tools select{width:100%;margin:0;min-width:0}
+.saveDemo{background:#465b39;color:white}
+.demoStatus{color:#246448;font-weight:600;font-size:14px;margin:12px 0}
+.chairDemo [hidden]{display:none}
+.chairDemo .point{position:relative;outline:3px solid #df5b30;outline-offset:2px}
+.chairDemo button.point:before{content:"";position:absolute;z-index:2;right:12%;top:40%;width:21px;height:26px;background:#222;filter:drop-shadow(0 1px 2px white);clip-path:polygon(0 0,95% 58%,55% 61%,76% 93%,55% 100%,34% 64%,3% 92%)}
+@media(max-width:1100px){.tools{grid-template-columns:1fr}}
+@media(max-width:510px){.chairs{gap:5px}.chairs button{font-size:11px}.chairs img{height:56px}.compare{font-size:12px}.chairDemo .row h3{font-size:15px}.chairDemo .play{padding:6px 8px;font-size:13px}}
+main section{scroll-margin-top:260px}
+.angles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.angles img{width:100%;height:clamp(115px,20vh,210px);object-fit:contain;display:block;background:white;border-radius:10px}
+.angles select,.example textarea{font:inherit;width:100%;padding:8px;border:1px solid #ccc;border-radius:9px;margin:8px 0;background:white;resize:vertical}
+.tripoDemo button,.angles select{max-width:100%;white-space:normal}
+.tripoDemo .approve:not(:disabled){background:#23553c;color:white}
+.tripoDemo button:disabled{opacity:.55;cursor:default}
+.textures,.reviewDemo{margin-top:14px}
+.textures button{font-size:14px;padding:6px 9px}
+.tripoDemo .angles{grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px}
+.tripoDemo .angles img{height:auto;aspect-ratio:1}
+.tripoDemo .angles select{padding:7px 2px}
+@media(max-width:600px){.tripoDemo .slots{grid-template-columns:1fr;gap:0}.slots label{display:grid;grid-template-columns:78px 1fr;align-items:center}}
+#step5 .pair{margin:12px 0}
+#step5 .pair .point{outline-offset:-4px}
+#step5 .pair .point:after{content:"";position:absolute;inset:50% 12% 24%;border:3px solid #ff904d;border-radius:50%;pointer-events:none}
+#step5 .pair button.point:before{display:none}
+#step5 .reviewDemo .hint{margin-top:10px}
+.layers dt{font-weight:600;margin-top:12px}
+.layers dd{margin:2px 0;padding:0 0 10px;border-bottom:1px solid #ddd}
+.tripoScreen{display:block;width:100%;max-width:540px;margin:auto}
+.panelBox{background:#faf9f5;color:#193e37;border:1px solid #d5ded8;border-radius:12px;margin:12px 0}
+.panelBrand{font-size:11px;font-weight:650;letter-spacing:.13em;padding:12px 14px 6px}
+.panelTabs{display:flex;border-bottom:1px solid #d5ded8}
+.panelTabs button,.panelTabs button:hover{flex:1;background:transparent;color:#536861;border:0;border-bottom:3px solid transparent;border-radius:0;font:500 14px/1.3 "Segoe UI",sans-serif;padding:9px 0;position:relative}
+.panelTabs button:disabled{opacity:.5;cursor:default}
+.panelTabs button[aria-pressed=true]{color:#075746;border-color:#147461;font-weight:650}
+.panelTabs .attn:after{content:'';position:absolute;top:2px;right:5%;width:7px;height:7px;border-radius:50%;background:#ca721d}
+.panelBody{padding:14px;font-size:14px}
+.panelBody progress{width:100%;height:8px;display:block;accent-color:#137262;margin:5px 0 10px}
+.panelNext{padding:10px;border-radius:8px;background:#e8f1eb}
+.panelNext.waiting{background:#fff0d9}
+.panelList>div{padding:6px 0;display:flex;border-bottom:1px solid #d5ded8;gap:8px}
+.panelList span{width:15px;text-align:center}
+.panelList .current{font-weight:650;color:#93550c}
+.panelBody .openForm,.panelReport a{display:block;margin-top:12px;padding:10px 12px;width:100%;background:#135d50;color:white;border:0;border-radius:8px;text-align:center;font-size:14px}
+.panelSelect{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;gap:6px}
+.panelSelect select{font:inherit;color:inherit;max-width:100%;padding:6px;background:white;border-radius:6px;border:1px solid #ccd3cf}
+#step1 .panelReport .shot img{max-height:345px}
+@media(max-width:1100px){.panelTabs button{font-size:clamp(10px,2.6vw,13px)}.panelTabs small{display:block}.panelTabs{align-items:end}.panelBody{padding:10px}}
+.tripoCard{position:relative;max-width:440px;margin:12px auto}
+.tripoCard img{display:block;width:100%}
+.tripoCard .openPacket,.tripoCard .openPacket.point{position:absolute;left:1.6%;top:71%;height:7.1%;width:41%;border:2px solid #e88745;border-radius:6px;background:#ffab7012;padding:0}
+.tripoCard .openPacket:hover,.tripoCard .openPacket:focus-visible{background:#ffab7033;outline:2px solid #b7491c;outline-offset:1px}
+.tripoDemo .backCard{margin-top:12px;color:#135d50}
+.tripoDemo .openPacket.point:before{right:1%}
+</style>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="lesson.css"><link rel="stylesheet" href="quiet.css"><link rel="stylesheet" href="collection.css"></head>
+<body class="reader"><div id="shell"></div>
+<header>
+<div class="bar"><a class="brand" href="#step1"><img src="./theview.svg" alt="The View">TheView_Furniture_Astra_6.3</a>
+<nav class="modes" aria-label="Выберите задачу"><a href="#step1">Полный процесс</a><a href="#selection">Подбор мебели</a><a href="#creation">Создание мебели</a></nav>
+<nav class="links" aria-label="Справка"><a href="#setup">Установка</a><a href="#launch">Запуск из GPT Hub</a></nav></div>
+<div id="route" hidden>
+<nav id="flow" aria-label="Полный цикл"></nav>
+<div id="roleKey" aria-label="Кто участвует"></div>
+<select id="mobileSteps" aria-label="Перейти к этапу"><option value="">Выбрать этап полного цикла</option></select>
+</div></header>
+<main>
+<section id="setup" hidden>
+<p class="meta">GPT Hub 0.3.55 или новее · <a href="https://github.com/ignatmagnat123123-ctrl/studio-instructions/releases/tag/theview-furniture-astra-63-v2.2.7">Astra 2.2.7</a> · Furniture 2.2.4 · Формы 1.5.3</p>
+<h2>Установка и обновление</h2>
+<p>Откройте GPT Hub в Codex. Скилл уже установлен? <a href="#launch">Перейти к запуску в GPT Hub →</a></p>
+<div id="checkHub"></div>
+<div class="views" id="versions"><button aria-pressed="true">Первая установка</button><button aria-pressed="false">Обновление</button></div>
+<div id="version"></div>
+<p class="hint">На снимках показан пример из GPT Hub. Для текущего проекта сначала проверьте, какая версия закреплена.</p>
+<details><summary>Что подготовить и как проверить подключение</summary>
+<p>Работайте в локальной папке. Для разбора достаточно ТЗ или ведомости. Для подбора нужны Furniture Finder и доступ к CGKit и 3DDD, для сцены — план, копия сцены, 3ds Max, Max Ultra MCP и Corona. Для отчётов нужен Node.js 20 или новее.</p>
+<p>Если скилл не появился, проверьте доступ к GitHub, сравните название и версию в строке скилла. Не устанавливайте вторую копию поверх рабочей.</p>
+<div id="diagnostic"></div>
+<p class="sources"><a href="https://github.com/ignatmagnat123123-ctrl/studio-instructions/blob/theview-furniture-astra-63/skills/theview-furniture-astra-63/README.md#git-install">Установка Astra</a> · <a href="https://github.com/ignatmagnat123123-ctrl/studio-instructions/releases/tag/theview-furniture-v2.2.4">Базовый выпуск 2.2.4 · Пилот</a> · 15.12.2026</p></details>
+</section>
+<section id="launch" hidden>
+<h2>Запуск из GPT Hub</h2>
+<p>В GPT Hub откройте «Скиллы» и нажмите <b>TheView_Furniture_Astra_6.3</b>. Если карточки нет, <a href="#setup">проверьте установку</a>.</p>
+<p class="hint">На снимках ниже нажимайте цифры для подсказок.</p>
+<details><summary>Где найти скилл в GPT Hub</summary><div id="choose"></div></details>
+<h3>Заполните карточку скилла</h3>
+<ol><li>В поле «Задача» выберите <b>«Подобрать, подготовить и расставить мебель»</b>.</li><li>Выберите локальный проект. Для всей ведомости оставьте поле «Позиции из ведомости» пустым.</li><li>Добавьте ТЗ и план. Укажите путь к рабочей копии сцены, если она уже есть.</li></ol>
+<div class="request"><div class="row"><h3>Вставьте в «Заметки»</h3><button class="copy">Копировать</button></div><p class="prompt">Привет! Сделай полный цикл по приложенному ТЗ. Перед оптимизацией оставь рабочую сцену открытой и дождись моего согласования образцов.</p><div class="feedback" role="status"></div></div>
+<details><summary>Показать заполненную карточку</summary><p class="hint">На снимке показан короткий вариант запуска. Чтобы посмотреть сцену до оптимизации, используйте полный текст выше.</p><div id="fields"></div></details>
+<div class="handoff"><b>Начать работу</b><span>→</span><b>Черновик Codex</b><span>→</span><b>Проверить и отправить</b></div>
+<p>В черновике сверьте проект, вложения и задачу. Если чат не открылся, нажмите «Открыть черновик Codex» или скопируйте задание из GPT Hub.</p>
+<p>Справа откроется панель Furniture. На вкладке «Прогресс» видно, что сейчас делает Codex и где нужен ваш ответ. <a href="#step1">Попробовать панель →</a> </p>
+<details><summary>Альтернативный запуск из чата Codex</summary><div id="direct"></div></details>
+<div class="foot"><a href="#setup">← Установка</a><a href="#step1">01 · Разбор ТЗ →</a></div>
+</section>
+<div id="steps"></div>
+<div id="standalone"></div>
+</main>
+<dialog><button aria-label="Закрыть">Закрыть ×</button><img alt=""><p></p></dialog>
+<script>
+;(()=>{
+
+const full = 'Привет! Сделай полный цикл по приложенному ТЗ. Перед оптимизацией оставь рабочую сцену открытой и дождись моего согласования образцов.';
+const tasks = [
+  ['Приложите ТЗ или ведомость. Укажите помещения и позиции для поиска.', 'Нужен только подбор мебели для Lounge 110. Найди через Furniture Finder кресло Sonika и столик Chebo. Сравни варианты с ТЗ и покажи форму 01. На этом остановись. Ничего не моделируй и не меняй сцену.', 'Форма 01 с вариантами, ссылками и рекомендациями. Модели не изготавливаются, сцена не меняется.'],
+  ['Укажите предметы, размеры, референсы и нужные отделки. Для доработки приложите исходные модели.', 'Нужно только моделирование кресла Sonika и столика Chebo. Для каждого предложи способ — 3ds Max, Tripo или их сочетание. Для Tripo сначала согласуй со мной виды, передачу файлов и цену. Подготовь редактируемые модели и форму 02. На этом остановись, без оптимизации и расстановки.', 'Модели указанных предметов и форма 02 с образцами для проверки. Работа над остальной сценой не начинается.']
+];
+const chapters = [
+{
+ action:'Прикрепите ТЗ, план и укажите путь к рабочей копии сцены 3ds Max, если она есть.',
+ work:'Codex сверит ТЗ с планом, разделит предметы по помещениям и отметит варианты отделки. Если данные расходятся, он соберёт вопросы в чате. Когда всё ясно, продолжит подбор через Furniture Finder.',
+ example:'Два одинаковых столика — одна строка в ведомости и два места на плане.',
+ check:'Сверьте количество с ТЗ и планом, проверьте единицы измерения. Ответьте на вопросы по спорным размерам. Не утверждайте габариты по одной фотографии.',
+ fix:'Объедини два одинаковых столика Chebo в одну позицию. Сохрани оба места в Lounge 110 и покажи исправленную строку.'
+},
+{
+ action:'Уточняет марку и модель по каталогам и доступным результатам Google Lens.',
+ decision:'Ваши действия · Форма 01',
+ answer:'На панели Furniture откройте «01 Подбор» → «Варианты и детали».',
+ work:'Новый поиск по фото в Google Lens возможен только с вашего разрешения и при доступной квоте. Если Lens недоступен, поиск продолжается. Найденные названия и артикулы Codex проверяет на обеих площадках. До скачивания он оценивает модель по превью, а геометрию проверяет после получения архива.',
+ example:'После просмотра 213 превью для Chebo не нашлось совпадения по перекрёстным опорам. В отчёте предложено моделирование в Max.',
+ media:[['reference','Референс Chebo из ТЗ. Обратите внимание на пересечение золотистых опор.']],
+ check:'Выберите кандидата и действие. Если совпадает только отделка, проверьте также конструкцию. В общей сетке действие сохраняется сразу. В деталях нажмите «Сохранить и вернуться». Просмотр превью сам по себе ничего не утверждает.',
+ fix:'У выбранной модели прямые ножки. Проверь, можно ли заменить основание на перекрёстное. Покажи сравнение до изготовления.'
+},
+{
+ action:'Codex сверяет архивы с вашим выбором, проверяет геометрию и готовит по одному образцу. Если файла не хватает, он запросит его и продолжит другие позиции.',
+ decision:'Обсудите модели в чате',
+ answer:'По ходу работы пишите Codex, что изменить. Можно сразу по нескольким предметам. Например, «У Sonika оставь каркас и замени обивку. Для Chebo сделай перекрёстные опоры».',
+ work:'Codex проверит исходные размеры и подготовит один образец выбранным способом. При прямом запросе на моделирование с нуля повторного поиска не будет.',
+ example:'В рабочей сборке есть модель Chebo. Прежде чем поставить второй экземпляр, сравните форму основания с референсом на этапе 05.',
+ check:'Проверьте габариты, толщину кромки, положение опор и редактируемость деталей. Для Tripo до отправки согласуйте конкретные файлы, сервис, параметры и цену. Повторный платный запуск требует нового подтверждения.',
+ fix:'Сохрани столешницу. Покажи основание сбоку и исправь пересечение опор по референсу. Остальное не меняй.'
+},
+{
+ action:'Codex настраивает материалы всех образцов по ТЗ, проверяет рисунок текстур и готовит контрольные рендеры.',
+ decision:'Проверяйте материалы по ходу работы',
+ answer:'Пишите в чат, что изменить в маппинге или какую текстуру заменить, найти или сгенерировать. Смотрите новый рендер и уточняйте правки, пока результат вас не устроит.',
+ work:'Codex проверит имеющиеся материалы и текстурные карты. Для новых материалов использует Corona Physical. Перед внешней генерацией текстуры отдельно согласуйте файлы и стоимость.',
+ example:'На двух рабочих версиях видна разница между прямой и радиальной раскладкой шпона. Сравните рисунок у края столешницы и в центре.',
+ media:[['grain','Ранняя версия · прямое направление волокон'],['chebo','Версия v04 · радиальная раскладка шпона']],
+ check:'Проверьте масштаб рисунка, стыки, повторяемость и характер отражений. Оценивайте цвет при сопоставимом освещении.',
+ fix:'Оставь текущую раскладку шпона. Уменьши блеск опор и покажи новый контрольный рендер при том же свете.'
+},
+{
+ action:'На панели Furniture откройте «02 Образцы». Если вы использовали стартовый текст из шага 01, Codex оставит сцену открытой и дождётся вашего ответа.',
+ decision:'Проверьте каждый образец в форме 02',
+ answer:'Сравните форму и материалы с референсом. Если всё подходит, выберите «Принято». Если нужны изменения, выберите «Нужны правки» и напишите, что исправить. Проверьте обновлённый образец. Дождитесь отметки «Сохранено на диск».',
+ work:'Codex сравнит геометрию и материал с ТЗ. После исправления появится новая версия образца, а прежняя оценка останется в истории.',
+ example:'На фото опоры пересекаются. На рабочем образце видны расходящиеся ножки. Для такого случая подойдёт оценка «Нужны правки» с комментарием ниже.',
+ media:[['reference','Референс · перекрёстные опоры'],['chebo','Рабочий образец · проверьте основание']],
+ check:'Для каждого варианта выберите «Принято» или «Нужны правки». Укажите деталь и желаемое изменение. После повторного рендера оцените новую версию. «Не просмотрено» не останавливает экспорт после технических проверок. «Нужны правки» блокирует экспорт этой версии. «Принято» относится только к выбранному образцу.',
+ fix:'У Chebo опоры расходятся. Сделай перекрёстное основание по фото, сохрани отделку столешницы и покажи новый рендер в форме 02.'
+},
+{
+ action:'После согласования на шаге 05 Codex продолжит сам. Если вы не просили о паузе, оптимизация начнётся после проверки геометрии, материалов и текстур.',
+ decision:'Что делает Codex',
+ answer:'Сохраняет исходник и делает независимую копию подготовленной модели. На копии убирает дубли и упрощает сетку там, где это не меняет силуэт, швы и отделку.',
+ work:'Codex сравнивает модели в окне 3ds Max с одного ракурса и в одном масштабе. Если пропали детали, восстанавливает их на копии. В форму 02 добавляет снимок пары и число треугольников до и после. Рендер для этой проверки запускается только по вашей просьбе.',
+ example:'У столика Chebo проверьте плавность овала, кромку и тонкие опоры.',
+ check:'Увеличьте силуэт в целевом ракурсе. Убедитесь, что кромка остаётся плавной, а фактура и отражения сохранились. Снижение числа треугольников само по себе не подтверждает качество.',
+ fix:'На контуре столешницы видны грани. Верни плотность сетки на кромке и повтори сравнение в том же ракурсе.'
+},
+{
+ action:'Codex расставляет проверенные модели в копии сцены по плану и показывает снимки из окна 3ds Max. Рендер — по вашей просьбе.',
+ decision:'Проверьте расстановку в форме 03',
+ answer:'На панели Furniture откройте «03 Расстановка». Если есть план, на виде сверху нажмите «Показать подложку» и сверьте места и повороты. Оцените каждый ракурс. Если нужна правка, отметьте место и оставьте комментарий.',
+ work:'Codex сверит размещения с планом и проверит пересечения. Если есть только коллаж, привязки останутся предварительными.',
+ example:'В Lounge 110 два столика стоят в центрах двух групп кресел. Переключайте виды и следите за обоими местами.',
+ views:[['top','Вид сверху'],['overlay','Наложение на план'],['view','С уровня глаз']],
+ check:'В форме 03 откройте карточку, затем увеличьте вид. Сравните исходный план и наложение, поворот столиков и зазоры у кресел. Отметьте проблемное место и оцените каждый ракурс.',
+ fix:'Проверь поворот нижнего столика по плану. Верхнюю группу не двигай. Обнови вид сверху и наложение в форме 03.'
+},
+{
+ action:'Codex подготовит финальную копию сцены и соберёт комплект. После переноса он заново откроет обе сцены, проверит загрузку карт и пришлёт ссылки на папку и отчёт.',
+ decision:'Проверьте комплект',
+ answer:'Откройте отчёт и сверьте все позиции с ТЗ. Проверьте обе сцены и текстуры. Если есть замечания, отправьте их в чате. Когда всё проверено, подтвердите приёмку.',
+ work:'Codex проверит доступность файлов и состояние форм. Открытые оценки «Нужны правки» блокируют экспорт соответствующего результата.',
+ example:'У Chebo должны быть согласованный образец, две привязки в Lounge 110 и доступные текстуры.',
+ check:'Откройте автономный отчёт без сети. Сверьте формы 01–03, рабочую и финальную сцены, модели и общую папку текстур. Приёмку всего комплекта подтвердите отдельным сообщением. Удаление временных файлов согласуйте отдельно по точному списку.',
+ fix:'В перенесённой сцене проверь пути к картам Chebo. Исправь отсутствующие связи и повторно проверь копию до сдачи.'
+}
+];
+const $=s=>document.querySelector(s);
+function guide(id,file,label,points){
+  const host=$(id);
+  host.innerHTML=`<div class="screen"><button class="shot" aria-label="Увеличить — ${label}"><img src="./hub${file}.jpg" alt="${label}"></button></div><div class="legend"></div><p class="instruction" aria-live="polite"></p>`;
+  const screen=host.querySelector('.screen'),legend=host.querySelector('.legend');
+  function activate(i){
+    host.querySelectorAll('[data-point]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.point===i)));
+    host.querySelector('.instruction').textContent=points[i][3];
+  }
+  points.forEach(([x,y,name],i)=>{
+    for(const parent of [screen,legend]){
+      const b=document.createElement('button');
+      b.dataset.point=i;
+      b.setAttribute('aria-label',(i+1)+'. '+name);
+      b.onclick=()=>activate(i);
+      if(parent===screen){
+        b.className='pin';
+        b.style.left=x+'%'; b.style.top=y+'%';
+        b.textContent=i+1;
+      }else b.textContent=(i+1)+' · '+name;
+      parent.append(b);
+    }
+  });
+  activate(0);
+}
+guide('#checkHub',12,'GPT Hub · Рабочее место',[
+[20,27,'Рабочее место','Откройте «Рабочее место». Нажмите метку 2 на снимке, чтобы перейти к проверке доступа.'],
+[96,47,'Доступ','Нажмите «Проверить доступ». Если GitHub запросит авторизацию, нажмите «Войти в GitHub» и войдите в студийный аккаунт.'],
+[94,59,'Обновления','Нажмите «Проверить обновления» над таблицей. Найдите TheView_Furniture_Astra_6.3 и сравните две версии. Действие для вашей строки показано ниже.'],
+[55,59,'Проверка','После установки нажмите «Проверить рабочее место». Раскройте строку скилла и проверьте подключения для своего этапа.']
+]);
+function version(i){
+  $('#versions').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  $('#version').innerHTML=shot(i?['hub15','Если нужна новая версия, нажмите «Обновить». Если версии совпадают, переходите к запуску.']:['hub14','В строке TheView_Furniture_Astra_6.3 нажмите «Установить». После установки проверьте рабочее место.']);
+}
+$('#versions').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>version(i));
+version(0);
+guide('#choose',11,'Скиллы · TheView_Furniture_Astra_6.3',[
+[8,19,'Скиллы','В GPT Hub откройте «Скиллы» → «Общие скиллы студии».'],
+[91,55,'TheView_Furniture_Astra_6.3','Нажмите карточку TheView_Furniture_Astra_6.3. Форма запуска появится под списком скиллов.']
+]);
+guide('#fields',13,'Форма запуска полного цикла',[
+[4,12,'Задача','Выберите «Подобрать, подготовить и расставить мебель».'],
+[4,26,'Проект','Выберите локальный проект Codex. Если его нет, выберите «Добавить существующую папку» или «Создать новый проект».'],
+[4,42,'Позиции','Для всей ведомости оставьте поле пустым. Для части проекта укажите нужные позиции.'],
+[91,30,'Материалы','Добавьте ТЗ и план через «Выбрать файлы» или укажите доступные ссылки и пути. Для расстановки укажите копию сцены.'],
+[91,70,'Заметки','Добавьте просьбу оставить сцену открытой и дождаться согласования образцов перед оптимизацией.'],
+[4,90,'Старт','Нажмите «Начать работу». В Codex откроется черновик. Для запуска отправьте его.']
+]);
+$('#direct').innerHTML=requestBlock('Полный цикл',full);
+const names=["Разбор ТЗ","Подбор готовых моделей мебели","Изготовление ненайденных моделей","Текстурирование","Согласование образцов","Оптимизация","Расстановка мебели","Итоговый отчёт"];
+const shortNames=['Разбор ТЗ','Подбор','Изготовление','Текстурирование','Согласование','Оптимизация','Расстановка','Отчёт'];
+const roles=[
+  ['user','Вы · Запуск','Передайте ТЗ и сцену. Ответьте на вопросы, если они возникнут.'],
+  ['user','Вы · Форма 01','Выберите модели, скачайте архивы и сообщите путь.'],
+  ['ask','Вы по запросу','Codex изготовит образец. При необходимости уточните размеры или согласуйте генерацию.'],
+  ['ask','Вы · Правки','Проверяйте рендеры и обсуждайте материалы с Codex по ходу работы.'],
+  ['user','Вы · Форма 02','Проверьте сцену и согласуйте образцы перед оптимизацией.'],
+  ['auto','Codex сам','Codex оптимизирует копию без отдельного поручения.'],
+  ['user','Вы · Форма 03','Проверьте расстановку и оцените ракурсы.'],
+  ['user','Вы · Приёмка','Проверьте комплект и подтвердите приёмку в чате.']
+];
+const roleIcons={
+  user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z',
+  ask:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 5 2.2Q12 12 12 14 M12 17v.1',
+  auto:'M12 3v3 M4 9Q4 6 7 6h10q3 0 3 3v8q0 3-3 3H7q-3 0-3-3Z M9 12v2 M15 12v2 M2 11v4 M22 11v4'
+};
+function badge(kind,label){
+  return `<span class="role ${kind}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${roleIcons[kind]}"/></svg><small>${label}</small></span>`;
+}
+$('#roleKey').innerHTML=badge('user','Ваше действие')+badge('ask','По запросу')+badge('auto','Codex сам');
+$('#flow').innerHTML=shortNames.map((name,i)=>{
+  const [kind,label,hint]=roles[i];
+  return `<a href="#step${i+1}" aria-label="0${i+1}. ${names[i]}. ${label}. ${hint}" title="${hint}"><span>0${i+1}</span><b>${name}</b>${badge(kind,label)}</a>`;
+}).join('');
+const mobileSteps=$('#mobileSteps');
+names.forEach((name,i)=>mobileSteps.add(new Option('0'+(i+1)+' · '+name,'step'+(i+1))));
+mobileSteps.options[0].disabled=true;
+mobileSteps.onchange=()=>location.hash=mobileSteps.value;
+function requestBlock(title, text){
+  return `<div class="request"><div class="row"><h3>${title}</h3><button class="copy">Копировать</button></div><p class="prompt"><b>$theview-furniture-astra-63</b> ${text}</p><div class="feedback" role="status"></div></div>`;
+}
+function shot([file,label]){
+  return `<figure><button class="shot" aria-label="Увеличить — ${label}"><img src="./${file}.jpg" alt="${label}"></button><figcaption>${label}</figcaption></figure>`;
+}
+document.querySelector('#diagnostic').innerHTML=requestBlock('Проверочный запрос','Назови активную версию и папку скилла. Проверь доступность подключений для моей задачи. Ничего не меняй, не отправляй файлы и не запускай генерацию.');
+const chairs=[
+  ['Edgewood','3DDD'],['Ashworth','CGKit'],['Chiltern','3DDD'],['Emmy','CGKit']
+];
+function chairDemo(){
+  return `<div class="chairDemo">
+    <div class="row"><h3>Форма 01 · Пример</h3><button class="play">▶ Показать как</button></div>
+    <div class="compare">
+      <div>Из ТЗ<img src="./sonika-0.jpg" alt="Кресло Sonika из светлой кожи"></div>
+      <div><span class="modelName"></span><img class="picked" alt=""></div>
+    </div>
+    <div class="chairs" role="group" aria-label="Варианты для сравнения">
+    ${chairs.map(([name,source],i)=>`<button type="button" aria-pressed="false"><img src="./sonika-${i+2}.jpg" alt="">${name}<small>${source}</small></button>`).join('')}
+    </div>
+    <textarea rows="2" aria-label="Комментарий или ссылка на свою модель" placeholder="Комментарий или ссылка на свою модель"></textarea>
+    <div class="tools">
+      <select aria-label="Что делаем дальше?">
+        <option value="">Решить позже</option>
+        <option>Использовать как есть</option>
+        <option>Заменить материалы в Max</option>
+        <option>Изменить модель в Max</option>
+        <option>Создать заново в Max</option>
+        <option>Сгенерировать в Tripo</option>
+        <option>Tripo + доработка в Max</option>
+        <option>Пропустить позицию</option>
+      </select>
+      <button class="saveDemo">Сохранить и вернуться</button>
+    </div>
+    <div class="demoStatus" role="status"></div>
+    <div class="savedChoice" hidden><button class="again">Варианты и детали</button>
+      <p class="packetHelp" hidden>После подготовки пакета в карточке появится ссылка. <a href="#step3">Посмотреть пример с креслом McCully →</a></p>
+    </div>
+    <details><summary>Если модель не найдена</summary><button class="shot" aria-label="Увеличить карточку столика"><img src="./form01.jpg" alt="Для Chebo выбрано создание в Max"></button></details>
+  </div>`;
+}
+function bindDemo(root){
+  const one=selector=>root.querySelector(selector);
+  const items=Array.from(root.querySelectorAll('.chairs button'));
+  const play=one('.play'),save=one('.saveDemo'),menu=one('select'),status=one('.demoStatus');
+  let chosen=0,timer;
+  function showSaved(saved){
+    one('.chairs').hidden=one('.tools').hidden=one('textarea').hidden=saved;
+    one('.savedChoice').hidden=!saved;
+    one('.packetHelp').hidden=!root.closest('#step2')||![5,6].includes(menu.selectedIndex);
+    status.textContent=saved ? (menu.value?'✓ '+(menu.selectedIndex<4?chairs[chosen][0]+' · ':'')+menu.value+' · Сохранено в примере':'Решение отложено') : '';
+  }
+  function choose(i){
+    chosen=i;
+    items.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    one('.picked').src=items[i].querySelector('img').src;
+    one('.picked').alt=chairs[i][0];
+    one('.modelName').textContent=chairs[i].join(' · ');
+    menu.selectedIndex=[3,2,3,3][i];
+    status.textContent='Рекомендацию можно изменить.';
+  }
+  function stop(){
+    clearTimeout(timer);
+    timer=undefined;
+    play.textContent='▶ Показать как';
+    root.querySelectorAll('.point').forEach(el=>el.classList.remove('point'));
+  }
+  choose(0);
+  items.forEach((b,i)=>b.onclick=()=>{stop();choose(i)});
+  menu.onchange=()=>{stop();status.textContent=''};
+  menu.onpointerdown=stop;
+  menu.onkeydown=stop;
+  save.onclick=()=>{
+    stop();
+    showSaved(true);
+    one('.again').focus({preventScroll:true});
+  };
+  one('.again').onclick=()=>{showSaved(false);items[chosen].focus({preventScroll:true})};
+  play.onclick=()=>{
+    if(timer!==undefined){stop();return}
+    showSaved(false);
+    choose(0);
+    play.textContent='■ Остановить';
+    const sequence=[
+      [items[1],()=>choose(1)],
+      [items[2],()=>choose(2)],
+      [items[0],()=>choose(0)],
+      [menu,()=>menu.selectedIndex=3],
+      [save,()=>{showSaved(true);stop()}]
+    ];
+    function next(){
+      const [element,action]=sequence.shift();
+      element.classList.add('point');
+      timer=setTimeout(()=>{
+        element.classList.remove('point');
+        action();
+        if(sequence.length)timer=setTimeout(next,900);
+      },850);
+    }
+    next();
+  };
+  window.addEventListener('hashchange',stop);
+}
+
+const tripoDemo=`<div class="tripoDemo chairDemo">
+  <div class="row"><h3>Ракурсы и стоимость Tripo</h3><button class="play">▶ Показать как</button></div>
+  <div class="tripoCard">
+    <img src="./tripo-card.jpg" alt="Карточка McCully в форме 01. Ссылка над кнопкой «Варианты и детали».">
+    <button class="openPacket" aria-label="Ракурсы и стоимость Tripo"></button>
+  </div>
+  <div class="packet" hidden>
+  <button class="backCard">← Вернуться к карточке</button>
+  <p>McCully · Tripo Studio · Несколько ракурсов</p>
+  <p class="hint">Пример без отправки. В рабочей форме здесь указаны версия, параметры и полная стоимость.</p>
+  <div class="angles photos">
+    <div><img src="./chair-front.jpg" alt="Вид спереди в три четверти"><b>01 · Спереди ¾</b><br>Модель</div>
+    <div><img src="./chair-back.jpg" alt="Вид сзади в три четверти"><b>02 · Сзади ¾</b><br>Модель</div>
+    <div><img src="./chair-room.jpg" alt="Кресло в интерьере"><b>03 · Спереди ¾</b><br>Референс</div>
+  </div>
+  <div class="angles slots">
+    ${['Спереди','Сзади','Справа'].map((side,i)=>`<label>${side}<select>${['Пропустить','01 · Спереди ¾','02 · Сзади ¾','03 · Интерьер'].map((v,j)=>`<option ${j===(i+1)%3?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}
+  </div>
+  <button class="sides">Сохранить стороны</button>
+  <p class="demoStatus" role="status"></p>
+  <button class="approve" disabled>Согласовать сохранённый пакет</button>
+  </div>
+  <details><summary>Как выглядит рабочая форма</summary><p class="hint">Пример заполнения формы 01. Цена условная.</p><img class="tripoScreen" src="./tripo-form.jpg" alt="Форма согласования с источниками, параметрами, стоимостью, ракурсами и составом пакета"></details>
+  <details><summary>Как работает Codex</summary><p>Codex ищет дополнительные фото той же версии изделия, в первую очередь у производителя. Подписывает источник и фактический ракурс. В этом примере фото 03 повторяет передний вид, а вида справа нет. Изменённый пакет и каждый платный повтор нужно согласовать заново.</p></details>
+</div>`;
+function bindTripo(root){
+  const card=root.querySelector('.tripoCard'),packet=root.querySelector('.packet');
+  const link=root.querySelector('.openPacket'),backCard=root.querySelector('.backCard');
+  function showPacket(open){
+    card.hidden=open;
+    packet.hidden=!open;
+  }
+  link.onclick=()=>{stop();showPacket(true);backCard.focus({preventScroll:true})};
+  backCard.onclick=()=>{stop();showPacket(false);link.focus({preventScroll:true})};
+  const [front,back,right]=root.querySelectorAll('select');
+  const save=root.querySelector('.sides'),approve=root.querySelector('.approve');
+  const status=root.querySelector('.demoStatus'),play=root.querySelector('.play');
+  let timer;
+  function reset(){
+    status.textContent='Сохраните стороны, чтобы проверить состав пакета.';
+    approve.disabled=true;
+  }
+  function saveSides(){
+    reset();
+    const f=front.selectedIndex;
+    if(![1,3].includes(f)||back.selectedIndex!==2||right.selectedIndex){
+      status.textContent='Выберите вид спереди и сзади. Для правой стороны оставьте «Пропустить» — такого фото нет.';
+      return;
+    }
+    status.textContent='Выбранные входы — front → 0'+f+', back → 02. Фото 0'+(4-f)+' исключено.';
+    approve.disabled=false;
+  }
+  function confirmDemo(){
+    status.textContent+=' ✓ Согласовано в примере. Файлы не отправлены.';
+    approve.disabled=true;
+  }
+  saveSides();
+  function stop(){
+    clearTimeout(timer);
+    timer=undefined;
+    play.textContent='▶ Показать как';
+    root.querySelectorAll('.point').forEach(el=>el.classList.remove('point'));
+  }
+  for(const field of [front,back,right]){
+    field.onpointerdown=field.onkeydown=stop;
+    field.onchange=()=>{stop();reset()};
+  }
+  save.onclick=()=>{stop();saveSides()};
+  approve.onclick=()=>{stop();confirmDemo()};
+  play.onclick=()=>{
+    if(timer!==undefined){stop();return}
+    reset();
+    front.selectedIndex=1;back.selectedIndex=2;right.selectedIndex=0;
+    play.textContent='■ Остановить';
+    showPacket(false);
+    const sequence=[[link,()=>showPacket(true)],[front,()=>front.selectedIndex=1],[back,()=>back.selectedIndex=2],[right,()=>right.selectedIndex=0],[save,saveSides],[approve,confirmDemo]];
+    function next(){
+      const [el,act]=sequence.shift();
+      el.classList.add('point');
+      timer=setTimeout(()=>{
+        el.classList.remove('point');
+        act();
+        if(sequence.length)timer=setTimeout(next,900);
+        else stop();
+      },850);
+    }
+    next();
+  };
+  window.addEventListener('hashchange',stop);
+}
+const texturePrompts={
+  'Маппинг':'Разверни волокна шпона от центра столешницы Chebo к краям. Покажи вид сверху.',
+  'Заменить':'Замени обивку Sonika на ткань из моего файла. Сохрани масштаб плетения.',
+  'Найти':'Найди светлый дуб с мелким рисунком, как на референсе. Покажи два варианта.',
+  'Сгенерировать':'Сгенерируй бесшовную текстуру дуба для Chebo. До отправки согласуй со мной файлы, сервис и стоимость.'
+};
+const textureHelp=`<div class="request"><div class="row"><h3>Что написать в чат</h3><button class="copy">Копировать</button></div>
+<div class="row textures">${Object.keys(texturePrompts).map((label,i)=>`<button aria-pressed="${i===0}">${label}</button>`).join('')}</div>
+<p class="prompt">${texturePrompts['Маппинг']}</p><div class="feedback" role="status"></div></div>`;
+function bindReview(root){
+  const play=root.querySelector('.play'), field=root.querySelector('textarea');
+  const buttons=root.querySelectorAll('.reviewDemo button'), pictures=root.querySelectorAll('.pair button');
+  const status=root.querySelector('.reviewDemo .hint');
+  let timer;
+  function stop(){
+    clearTimeout(timer);
+    timer=undefined;
+    play.textContent='▶ Показать как';
+    root.querySelectorAll('.point').forEach(el=>el.classList.remove('point'));
+  }
+  function choose(i){
+    buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    field.hidden=i!==1;
+    status.textContent=i===0?'Принято в примере. Проверьте остальные образцы.':'Пример · Без отправки';
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>{stop();choose(i);if(i)field.focus()});
+  field.onfocus=field.oninput=stop;
+  play.onclick=()=>{
+    if(timer!==undefined){stop();return}
+    choose(-1);
+    play.textContent='■ Остановить';
+    const steps=[
+      [pictures[0],'На референсе опоры пересекаются.'],
+      [pictures[1],'На образце опоры расходятся.'],
+      [buttons[1],'Выберите «Нужны правки».'],
+      [field,'Укажите, что исправить.']
+    ];
+    function next(){
+      root.querySelectorAll('.point').forEach(el=>el.classList.remove('point'));
+      const [el,info]=steps.shift();
+      if(el===buttons[1])choose(1);
+      if(el===field&&!field.value.trim())field.value='Сделай опоры перекрёстными, как на фото. Столешницу оставь без изменений.';
+      el.classList.add('point');
+      status.textContent=info;
+      timer=setTimeout(()=>{if(steps.length)next();else{stop();status.textContent='Проверьте новую версию в форме 02. Пример без отправки.'}},1700);
+    }
+    next();
+  };
+  window.addEventListener('hashchange',stop);
+}
+const reviewDemo=`<div class="reviewDemo">
+<div class="row"><button aria-pressed="false">Принято</button><button aria-pressed="false">Нужны правки</button></div>
+<textarea hidden aria-label="Замечание к образцу" placeholder="Например, сделай опоры перекрёстными, как на фото."></textarea>
+<p role="status" class="hint">Пример · Без отправки</p></div>`;
+const cards={
+  2:['form01','Форма 01 «Подбор»','Откройте «Варианты и детали» или выберите действие внизу справа. Ширина 1300 мм в рекомендации требует сверки с планом.'],
+  5:['form02','Форма 02 «Образец»','Слева выберите действие, справа напишите, что исправить. В истории можно сверить версии.'],
+  7:['form03','Форма 03 «Расстановка»','Нажмите «Показать подложку» над видом из Max и сравните положение мебели с планом.']
+};
+const checks=[
+['Сверить количество и зоны','Ответить на вопросы по ТЗ'],
+['Выбрать модель или изготовление','Сохранить действие в форме 01'],
+['Сверить габариты, кромку и опоры','Проверить один редактируемый образец'],
+['Сравнить направление волокон','Проверить блеск и швы'],
+['Сверить версию и отделку','Поставить оценку в форме 02'],
+['Сравнить силуэты и число треугольников','Убедиться, что исходник сохранён'],
+['Проверить оба места и повороты','Оценить ракурсы в форме 03'],
+['Открыть сцены и отчёт без сети','Проверить текстуры и подтвердить комплект']
+];
+const outcomes=[
+'Ведомость мебели по помещениям с количеством предметов. Если данных не хватает, Codex пришлёт список вопросов.',
+'Ссылка на форму 01 «Подбор» с вариантами и рекомендацией для каждого изделия.',
+'Один редактируемый образец. Второй экземпляр понадобится только при расстановке.',
+'Модель с настроенными материалами и текстурами.',
+'Форма 02 «Образец» с референсом, контрольным рендером и номером версии.',
+'Codex покажет обе модели рядом и число полигонов у каждой. Исходная модель останется без изменений.',
+'Форма 03 «Расстановка» с видами из сцены и наложением на план.',
+'Папка со сценами и текстурами, автономный отчёт и список нерешённых вопросов.'
+];
+
+const replies={
+  6:['Если ещё не дали команду на шаге 05 и Codex ждёт','Образцы принимаю. Начинай оптимизацию.'],
+  1:['Если Codex ждёт ответа','Ведомость проверена. Ищи всю мебель через Furniture Finder. Покажи варианты в форме 01.'],
+  2:['Когда выбор сохранён','Выбор в форме 01 сохранил. Архив кресла Sonika лежит в папке «Модели» рядом со сценой. Столик Chebo сделай в Max. Проверь файлы и продолжай по моим отметкам.'],
+  5:['Когда приняли все образцы','Все образцы принимаю. Оптимизируй модели и расставь их по плану.'],
+  7:['После проверки всех ракурсов','Расстановку принимаю. Проверь финальную сцену и собери комплект с отчётом.'],
+  8:['После проверки комплекта','Обе сцены открываются, текстуры на месте. Комплект принимаю. Покажи список временных файлов до удаления.']
+};
+const packageFiles=`<dl class="files">
+<dt>Furniture_Work.max</dt><dd>Рабочая сцена. Здесь остаются исходники и заготовки для редактирования.</dd>
+<dt>Furniture_Final.max</dt><dd>Финальная расстановка. В этой копии Codex убирает проверенные лишние дубли и свои тестовые объекты.</dd>
+<dt>textures/</dt><dd>Общая папка карт для обеих сцен.</dd>
+<dt>Furniture_Report.html</dt><dd>Открывается без сервера. Здесь решения по подбору, образцы, расстановка и оставшиеся замечания.</dd></dl>`;
+const handoffs={
+  2:`<ol><li>Нажмите на нужную модель. Выбранная карточка выделится зелёной рамкой.</li>
+<li>Если берёте готовую модель, скачайте архив вручную с площадки и положите в папку проекта.</li>
+<li>Проверьте рекомендацию в меню, при необходимости смените действие и нажмите «Сохранить и вернуться». Если модели нет, выберите способ изготовления.</li></ol>
+<p>В комментарии можно описать проблему со скачиванием, предложить способ моделирования или оставить любые пожелания. Codex прочитает все сохранённые комментарии.</p><p>Сообщите в чате, где лежат архивы.</p>
+<details><summary>Нашли другую модель?</summary><p>Вставьте ссылку в поле «Комментарий или ссылка на свою модель» или отправьте её в чат. Например, «Для кресла Sonika я выбрал вот эту модель — [ссылка]. Архив в папке „Модели“».</p></details>`,
+  3:`<div class="tripo yourAction"><h3>Если выбрали Tripo</h3><ol>
+<li>На панели Furniture откройте «01 Подбор». Когда Codex подготовит пакет, нажмите «Ракурсы и стоимость Tripo ↗» в карточке нужного предмета или в «Вариантах и деталях». Откроется отдельная вкладка.</li>
+<li>Проверьте предложенные ракурсы. При необходимости смените фото или выберите «Пропустить» для необязательной стороны. Нажмите «Сохранить стороны».</li>
+<li>Проверьте файлы, сервис, настройки и полную стоимость. Нажмите «Согласовать сохранённый пакет», если готовы к отправке и оплате.</li></ol></div>
+<details><summary>Ссылка ещё не появилась?</summary><p>Сохраните выбор Tripo и дождитесь подготовки пакета. Если карточка уже была открыта, сохраните правки и обновите форму 01.</p>${requestBlock('Что написать в чат','Проверь, готов ли пакет Tripo для выбранной модели. Пришли ссылку на согласование ракурсов и стоимости.')}</details>
+<p class="hint">Для одного ракурса Codex использует Weavy, для нескольких по умолчанию — Tripo Studio MCP. Передача файлов и каждый платный запуск требуют согласования.</p>`,
+  5:`<details><summary>Хотите поправить модель в 3ds Max сами?</summary><p>Попросите Codex оставить сцену открытой и подождать. Сохраните изменения в новой версии, сообщите путь и перечислите, что изменили. Попросите обновить образцы в форме 02.</p></details>`,
+  7:`<details><summary>Нет готовой сцены или плана?</summary><p>Передайте известный размер помещения. Codex создаст рабочую сцену и по возможности проверит масштаб по второму размеру. Если есть только коллаж, размещение будет предварительным, без подложки плана.</p></details>`,
+  8:`<p>Удаление временных файлов подтвердите отдельно. Сначала проверьте список с путями и размерами.</p>`
+};
+function chatReply(n){
+  const [title,text]=replies[n];
+  return `<div class="request follow"><div class="row"><h3>${title}</h3><button class="copy">Копировать</button></div><p class="prompt">${text}</p><div class="feedback" role="status"></div></div>`;
+}
+const panelStates=[
+  [0,'Читаю ТЗ и составляю ведомость.'],
+  [1,'Выберите модели и сохраните решения в форме 01.'],
+  [4,'Проверьте образцы перед оптимизацией.'],
+  [6,'Сверьте расстановку с планом в форме 03.']
+];
+const panelDemo=`<div class="chairDemo panelDemo">
+  <div class="row"><h3>Панель Furniture · Пример</h3><button class="play">▶ Показать как</button></div>
+  <div class="panelBox">
+    <div class="panelBrand">THE VIEW　/　FURNITURE</div>
+    <div class="panelTabs" role="group" aria-label="Разделы Furniture">
+    ${['Прогресс','Подбор','Образцы','Расстановка'].map((t,i)=>`<button>${i?'<small>0'+i+'</small> ':''}${t}</button>`).join('')}
+    </div>
+    <div class="panelBody">
+      <div class="panelProgress">
+        <div class="row"><strong></strong><span></span></div>
+        <progress max="8" aria-label="Завершённые этапы"></progress>
+        <div class="panelNext" role="status"></div>
+        <div class="panelList"></div>
+        <button class="openForm"></button>
+      </div>
+      <div class="panelReport" hidden>
+        <button class="shot" aria-label="Увеличить пример формы"><img alt=""></button>
+        <a></a>
+      </div>
+    </div>
+  </div>
+  <label class="panelSelect">Момент в примере
+    <select><option>Начало работы</option><option selected>Подбор мебели</option><option>Проверка образцов</option><option>Расстановка</option></select>
+  </label>
+</div>`;
+function bindPanel(root){
+  const one=s=>root.querySelector(s), tabs=[...root.querySelectorAll('.panelTabs button')];
+  const menu=one('select'),play=one('.play'),open=one('.openForm');
+  let timer;
+  function show(i){
+    tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    one('.panelProgress').hidden=!!i;
+    one('.panelReport').hidden=!i;
+    if(!i)return;
+    const n=[0,2,5,7][i], img=one('.panelReport img'), link=one('.panelReport a');
+    img.src='./'+cards[n][0]+'.jpg';
+    img.alt=cards[n][1];
+    link.href='#step'+n;
+    link.textContent='Как работать с формой 0'+i+' →';
+  }
+  function stage(i){
+    menu.selectedIndex=i;
+    const [done,task]=panelStates[i];
+    tabs.forEach((b,k)=>{b.disabled=k>i;b.classList.toggle('attn',!!i&&k===i)});
+    one('strong').textContent=i?'Нужно решение':'В работе';
+    one('.panelProgress span').textContent=done+' из 8';
+    one('progress').value=done;
+    one('.panelNext').textContent=task;
+    one('.panelNext').classList.toggle('waiting',!!i);
+    one('.panelList').innerHTML=['ТЗ и ведомость','Подбор · форма 01','Изготовление','Материалы и UV','Проверка образцов · форма 02','Оптимизация','Расстановка · форма 03','Сдача'].map((name,k)=>`<div class="${k===done?'current':''}"><span>${k<done?'✓':k>done?'○':i?'!':'●'}</span>${name}</div>`).join('');
+    open.hidden=!i;
+    open.textContent='Проверить отчёт 0'+i+' →';
+    show(0);
+  }
+  function stop(){
+    clearTimeout(timer);timer=undefined;
+    play.textContent='▶ Показать как';
+    tabs.forEach(b=>b.classList.remove('point'));
+  }
+  tabs.forEach((b,i)=>b.onclick=()=>{stop();show(i)});
+  open.onclick=()=>{stop();show(menu.selectedIndex)};
+  menu.onchange=()=>{stop();stage(menu.selectedIndex)};
+  menu.onpointerdown=menu.onkeydown=stop;
+  one('.shot').addEventListener('click',stop);
+  play.onclick=()=>{
+    if(timer!==undefined){stop();return}
+    play.textContent='■ Остановить';
+    stage(0);
+    let i=1;
+    function next(){
+      stage(i);tabs[i].classList.add('point');
+      timer=setTimeout(()=>{
+        tabs[i].classList.remove('point');show(i++);
+        timer=setTimeout(()=>{if(i<=3)next();else{stop();show(0)}},2000);
+      },1750);
+    }
+    timer=setTimeout(next,1300);
+  };
+  window.addEventListener('hashchange',stop);
+  stage(1);
+}
+const sampleList=`<table class="list"><caption>Фрагмент ведомости</caption><thead><tr><th>Изделие</th><th>Зона</th><th>Шт.</th></tr></thead><tbody><tr><td>Кресло Sonika</td><td>Lounge 110</td><td>8</td></tr><tr><td>Столик Chebo</td><td>Lounge 110</td><td>2</td></tr></tbody></table>`;
+
+
+chapters.forEach((c,i)=>{
+  const n=i+1;
+  const title=names[i];
+  const number=String(n).padStart(2,'0');
+  const media=c.views ? '<div class="views">'+c.views.map((v,k)=>`<button aria-pressed="${k===0}">${v[1]}</button>`).join('')+'</div>'+shot(c.views[0]) :
+    c.media ? `<div class="${c.media.length===2?'pair':''}">${c.media.map(shot).join('')}</div>` : '';
+  document.querySelector('#steps').insertAdjacentHTML('beforeend',`
+    <section id="step${n}" hidden>
+    <p class="kicker">Полный цикл · Шаг ${number} из 08</p>
+    <h1>${title}</h1>
+    <div class="columns"><div>
+    ${n===1?`<div class="yourAction"><h3>Отправьте сообщение в Codex</h3>
+    <p class="action">${c.action}</p>${requestBlock('Текст сообщения',full)}</div>
+    <div class="startNotes">
+      <p><b>Сцены пока нет?</b> Добавьте «Сцену пришлю позже». Для разбора достаточно ТЗ.</p>
+      <p><b>Без паузы перед оптимизацией?</b> Уберите последнее предложение из сообщения.</p>
+      <p>Если уже отправили задание <a href="#launch">через GPT Hub</a>, повторять запрос не нужно.</p>
+    </div>
+    <h3>Что вы получите</h3><p>${outcomes[i]}</p>
+    <p>Справа откроется панель Furniture. На вкладке «Прогресс» видно, где нужен ваш ответ. Оранжевая точка отмечает нужную форму. Если панель недоступна, следите за сообщениями в чате.</p>
+    <details><summary>Как продолжить работу позже?</summary>${requestBlock('В том же проекте','Продолжай работу с того места, где остановились. Учти сохранённые решения и комментарии.')}</details>
+    <details><summary>Пока я выбираю, что будет с остальными моделями?</summary><p>Codex продолжит работу с теми позициями, которые не зависят от вашего решения.</p></details>
+    <details><summary>Как изменить принятое решение?</summary><p>Назовите в чате предмет и уточните, что изменить. Codex учтёт последнее поручение и сохранённые решения.</p>${requestBlock('Пример изменения','Для Chebo меняю решение. Оставь столешницу и переделай только опоры в 3ds Max.')}</details>`:`
+    ${n===2?`<h3>Как Codex подбирает мебель</h3>
+    <ul class="searchSteps"><li>${c.action}</li>
+    <li>Ищет 3D-модели по фото и тексту на CGKit и 3DDD через Furniture Finder.</li>
+    <li>Сравнивает варианты с ТЗ и предлагает, что взять или доработать.</li></ul>`:`<p class="action">${c.action}</p>`}
+    <div class="decision${n===6?'':' yourAction'}"><h3>${c.decision}</h3><p>${c.answer}</p>
+    ${n===4?textureHelp:n===3?'':handoffs[n]||''}</div>
+    ${n===3?handoffs[n]:''}
+    ${n===2?`<details><summary>Что написать после выбора</summary>${chatReply(2)}</details><details><summary>Как работает Codex</summary><p>${c.work}</p></details>`:replies[n]?chatReply(n):''}
+    <details><summary>Что проверить и как описать правку</summary>
+      <div class="brief">${checks[i].map(t=>'<label><input type="checkbox">'+t+'</label>').join('')}</div>
+      <p class="hint">Отметки видны только вам.</p>
+      <p>${c.check}</p>
+      ${requestBlock('Пример замечания',c.fix)}
+    </details>`}
+    </div>
+    <div class="example">${n===2?chairDemo():n===3?tripoDemo:`
+      ${n===1?panelDemo:''}
+      ${n===6?`<h3>Слои в Furniture_Work.max</h3><dl class="layers">
+        <dt>Furniture_Source</dt><dd>Исходные модели из архивов или Tripo.</dd>
+        <dt>Furniture_Before · слева</dt><dd>Редактируемые модели с модификаторами.</dd>
+        <dt>Furniture_After · справа</dt><dd>Оптимизированные копии для расстановки.</dd>
+      </dl><p>Обе версии стоят рядом в одной рабочей сцене. В финальную сцену попадут только копии из Furniture_After.</p>`:''}
+      ${n===1?`<details><summary>Пример ведомости</summary>${sampleList}<p>${c.example}</p></details>`:''}
+      ${n===8?packageFiles:''}
+      ${n===5?`<div class="chairDemo sampleDemo"><div class="row"><h3>Форма 02 · Chebo</h3><button class="play">▶ Показать как</button></div>${media}${reviewDemo}</div>`:media}
+      ${cards[n]?`<details><summary>${cards[n][1]}</summary>${shot([cards[n][0],cards[n][2]])}</details>`:''}
+
+      <details><summary>Как работает Codex</summary><p>${c.work}</p>${n===1?`<p>${c.check}</p>${chatReply(1)}`:''}</details>
+    `}</div></div>
+    <div class="foot"><a href="#${i?'step'+i:'launch'}">← ${i?'Назад':'Запуск в GPT Hub'}</a><a href="#${n===8?'step1':'step'+(n+1)}">${n===8?'К началу процесса ↑':'Далее · '+shortNames[n]+' →'}</a></div>
+    </section>`);
+  if(n===1)bindPanel($('#step1 .panelDemo'));
+  if(n===2)bindDemo($('#step2 .chairDemo'));
+  if(n===5)bindReview($('#step5 .sampleDemo'));
+  if(n===4){
+    const root=$('#step4 .textures');
+    const buttons=root.querySelectorAll('button');
+    buttons.forEach((button,k)=>button.onclick=()=>{
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        $('#step4 .request .prompt').textContent=texturePrompts[button.textContent];
+        $('#step4 .request .feedback').textContent='';
+
+    });
+  }
+  if(n===3)bindTripo($('#step3 .tripoDemo'));
+  if(c.views){
+    const variants=c.views;
+    const group=document.querySelector('#step'+n+' .example > .views');
+    group.querySelectorAll('button').forEach((button,k)=>button.onclick=()=>{
+      group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      group.nextElementSibling.outerHTML=shot(variants[k]);
+    });
+  }
+});
+const dialog=document.querySelector('dialog');
+dialog.querySelector('button').onclick=()=>dialog.close();
+document.addEventListener('click',async event=>{
+  const shotButton=event.target.closest('.shot');
+  if(shotButton){
+    const img=shotButton.querySelector('img');
+    dialog.querySelector('img').src=img.src;
+    dialog.querySelector('img').alt=img.alt;
+    dialog.querySelector('p').textContent=img.alt;
+    dialog.showModal();
+  }
+  const button=event.target.closest('.copy');
+  if(!button)return;
+  const box=button.closest('.request');
+  const prompt=box.querySelector('.prompt');
+  const status=box.querySelector('.feedback');
+  try{
+    await navigator.clipboard.writeText(prompt.textContent);
+    status.textContent='Запрос скопирован';
+  }catch{
+    window.getSelection().selectAllChildren(prompt);
+    status.textContent='Текст выделен. Нажмите Ctrl+C или выберите «Копировать» в меню выделения.';
+  }
+});
+const guides=[
+  {id:'selection',title:'Подбор мебели',steps:[
+    'Передайте ТЗ или ведомость. Сцена для поиска не нужна.',
+    'Codex уточнит название изделия и сравнит референсы с моделями на CGKit и 3DDD через Furniture Finder.',
+    'Откройте «01 Подбор» на панели Furniture. Сравните кандидатов и сохраните выбор. Если совпадения нет, посмотрите рекомендацию.'
+  ],images:[['sonika','Кресло Sonika · найден похожий вариант'],['form01','Столик Chebo · готовая модель не найдена']]},
+  {id:'creation',title:'Создание мебели',steps:[
+    'Пришлите размеры, фотографии и описание отделки каждого предмета. Для доработки приложите исходную модель.',
+    'Codex предложит 3ds Max, Tripo или их сочетание. Для Tripo отдельно согласуйте ракурсы, передачу файлов и стоимость каждого запуска.',
+    'Откройте модели в 3ds Max. На вкладке «02 Образцы» примите образцы или оставьте замечания и проверьте новую версию.'
+  ],images:[['chebo','Столик Chebo · рабочий образец'],['form02','Форма 02 · сравнение образца с референсом']]}
+];
+guides.forEach(({id,title,steps,images},i)=>{
+  const [,prompt,result]=tasks[i];
+  const page=document.createElement('section');
+  page.hidden=true;
+  page.id=id;
+  page.className='standalone';
+  page.innerHTML=`<h1>${title}</h1>
+    <div class="columns"><div>
+    <div class="yourAction"><h3>Отправьте сообщение в Codex</h3>
+    <p class="action">${steps[0]}</p>
+    ${requestBlock('Текст сообщения',prompt)}
+    <p class="hint">Замените примеры на свои позиции и отправьте запрос в чате.</p></div>
+    <h3 style="margin-top:22px">Как проходит работа</h3>
+    <p>${steps[1]}</p><div class="yourAction"><h3>Ваши действия</h3><p>${steps[2]}</p></div>
+    </div><div class="example">${i===0?chairDemo():`
+    <h3>Что вы получите</h3><p>${result}</p>
+    <div class="views"><button aria-pressed="true">${i?'Модель':'Нашли аналог'}</button><button aria-pressed="false">${i?'Форма 02':'Не нашли'}</button></div>
+    ${shot(images[0])}<p class="hint">Проект 1800 · Нажмите на снимок, чтобы увеличить.</p>
+    `}</div></div>`;
+  if(i===0){bindDemo(page.querySelector('.chairDemo'));$('#standalone').append(page);return}
+  const group=page.querySelector('.views');
+  group.querySelectorAll('button').forEach((button,k)=>button.onclick=()=>{
+    group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    group.nextElementSibling.outerHTML=shot(images[k]);
+  });
+  $('#standalone').append(page);
+});
+const pages=Array.from(document.querySelectorAll('main section'));
+function showPage(){
+  const hash=location.hash==='#single'?'#selection':location.hash;
+  const target=pages.find(page=>'#'+page.id===hash)||$('#step1');
+  const inCycle=target.id.startsWith('step');
+  $('#route').hidden=!inCycle;
+  for(const page of pages)page.hidden=page!==target;
+  for(const link of document.querySelectorAll('header nav a')){
+    const mode=link.closest('.modes');
+    if(link.hash===(mode && inCycle?'#step1':'#'+target.id))link.setAttribute('aria-current',mode?'page':'step');
+    else link.removeAttribute('aria-current');
+  }
+  mobileSteps.value=target.id.startsWith('step')?target.id:'';
+  const heading=target.querySelector('h1,h2');
+  document.title=heading.textContent+' · TheView_Furniture_Astra_6.3';
+  window.scrollTo(0,0);
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+}
+window.addEventListener('hashchange',showPage);
+window.addEventListener('load',()=>window.scrollTo(0,0));
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#"]');
+  if(link && link.hash===location.hash){e.preventDefault();showPage()}
+});
+showPage();
+
+})();</script>
+<script src="./guide/catalog.js"></script><script src="vibe/content.js"></script><script src="upscale/content.js"></script><script src="hub/content.js"></script><script src="qa/content.js"></script><script src="studio.js"></script></body>
+</html>

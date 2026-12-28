@@ -1,0 +1,233 @@
+body{padding-bottom:32px}
+#shell nav svg,#shell .word b,.diagram .eyebrow,.tileTag,.deskLeft .eyebrow,.film button svg{display:none}
+#shell .word img{width:63px;height:40px}
+#shell nav a{font-weight:500;letter-spacing:-.02em;padding:10px 17px;border-radius:30px}
+#shell .find{border-color:transparent;background:transparent}
+#shell .savedBtn{border-color:transparent;background:none}
+#shell .savedBtn:hover,#shell .find:hover{background:var(--paper)}
+#shell .find span{display:none}
+#shell .utilities{gap:0}
+#backGallery{position:fixed;bottom:13px;left:13px;z-index:30;color:var(--muted);background:var(--paper);width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);opacity:.77}
+#backGallery:hover{opacity:1;color:var(--ink)}
+.reading #backGallery{display:none}
+#canvas>*,.sceneCopy,.library .cover,.reader .pageIn{animation:none}
+.spot i{animation:none}
+.diagram .spot{background:#fffc;backdrop-filter:blur(16px);padding:4px 11px 4px 4px}
+.diagram .spot:hover i{transform:rotate(90deg)}
+.diagram .spot i{transition:transform .24s}
+.library .spot{font-size:12px}
+.actions a{font-weight:400}
+.library .related button{background:transparent;padding:0 12px 0 0;border:none;border-top:1px solid var(--line);border-radius:0;padding-top:21px}
+.library .related button:hover{box-shadow:none}
+.related img{height:74px;width:103px;border-radius:12px}
+.related button b{font-size:18px}
+.related button small{font-size:12px}
+.library .chaptersList a{font-size:14px}
+.chaptersList a svg{opacity:0}
+.chaptersList a:hover svg{opacity:1}
+.chaptersList a.recent:after{width:5px;height:5px}
+.chaptersList a.recent{padding-left:0}
+.library .startlinks{margin:17px 0}
+.library .startlinks a{font-size:13px}
+.library .startlinks svg{display:none}
+.startlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+.film button span{font-size:12px}
+.scene .sceneCopy{animation:enter .22s var(--ease)}
+.tile .tileTitle{font-size:clamp(20px,1.9vw,34px)}
+.collection .tile{transition:flex .36s var(--ease)}
+.scene .cover{animation:enter .22s var(--ease)}
+.library .tile i{top:16px;right:16px}
+.library .heading h1{font-size:clamp(32px,3vw,54px);letter-spacing:-.055em}
+.library .benchCopy>.eyebrow{display:none}
+.library .benchCopy h1{margin-top:0}
+.reader #flow .role{font-size:10px}
+.reader .bar .brand{font-size:14px}
+.reader #shell{height:62px}
+.reader .railTitle{padding-bottom:12px}
+.reader .railTitle img{display:none}
+.reader .railTitle b{display:none}
+.reader .railTitle span{white-space:nowrap;margin-left:6px}
+.reader .bar .modes a{font-weight:500}
+.reader .railTitle:before{content:'Этапы';font-size:14px;margin-left:6px}
+.reader .railTitle{grid-template-columns:1fr auto}
+.reader .kicker{color:var(--muted)}
+.typeIcon{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;color:var(--muted);background:var(--bg);border-radius:11px}
+.openRow:hover .typeIcon{color:var(--accent);background:var(--pale)}
+.library .result{border-color:transparent}
+.library .result:hover{border-color:var(--line)}
+.library .openRow b{font-size:17px}
+.library .result .save{opacity:.68}
+.library .result:hover .save,.library .result .save[aria-pressed=true]{opacity:1}
+.library .result .save[aria-pressed=true]{background:none}
+.reader #flow .role{font-weight:400;background:none;color:var(--muted);padding:0}
+.reader #flow a[aria-current] .role{color:inherit;opacity:.85}
+.reader .railTitle{grid-template-columns:1fr}
+.reader .railTitle span{display:none}
+.reader #focusMode{color:var(--muted)}
+@media(min-width:950px){
+ .library:is([data-variant="3"],[data-variant="5"]) .openRow{display:flex;flex-direction:column;align-items:flex-start;padding:10px 12px 0}
+ .library:is([data-variant="3"],[data-variant="5"]) .openRow span{margin:0}
+ .library[data-variant="4"] .typeIcon{grid-row:span 2}
+ .library[data-variant="5"] .results{grid-template-columns:1fr 1fr}
+ .library[data-variant="5"] .openRow .typeIcon{display:none}
+ .library[data-variant="5"] .result{padding:14px 28px 22px 14px}
+}
+@media(max-width:880px){
+ body.reader #route #roleKey,body.reader #route #flow{display:none}
+ body.reader #route #mobileSteps{display:block;width:calc(100% - var(--gutter)*2);font-size:13px;border:0;background:var(--bg);padding:8px 10px;margin-bottom:12px}
+ body.reader .pageIn .kicker{display:none}
+ body.reader .bar .brand{gap:4px}
+ .reader main{padding-top:16px}
+}
+.reader .request .copy{font-weight:500}
+.reader .bar .links a{font-size:13px;color:var(--muted)}
+.reader .bar .links a:hover{color:var(--ink)}
+.reader .bar .links a[aria-current]{color:var(--accent)}
+.reader .example,.reader .yourAction{box-shadow:none}
+.reader .bar #focusMode{background:none;border-color:transparent;padding:6px}
+.reader .bar #focusMode:hover{background:var(--bg)}
+.reader .yourAction{background:var(--pale);border-color:transparent}
+.reader .yourAction .prompt{background:var(--paper)}
+.reader .yourAction .request{border:0;padding-top:6px}
+.reader .pageIn:not([hidden]){animation:enter .18s var(--ease)}
+.reader .tools select,.reader .tools button,.reader .chairDemo .play{font-weight:500}
+.reader .yourAction .prompt{border-color:transparent}
+.reader .foot{font-weight:500}
+.reader .role svg{display:none}
+.reader .example .play{white-space:nowrap}
+.reader .links a:focus-visible,#shell :focus-visible{outline:2px solid var(--accent)}
+.reader .example{box-shadow:none}
+.reader .yourAction h3{color:var(--ink)}
+.reader .bar{min-height:56px}
+.reader .bar .modes{background:none}
+.reader .bar .modes a{color:var(--muted);font-weight:400}
+.reader .bar .modes a[aria-current]{background:var(--bg);color:var(--ink);font-weight:500}
+@media(max-width:1100px){
+ #shell{gap:12px}
+ #shell nav a{padding:10px 12px;font-size:13px}
+ .library .one{grid-template-columns:1.55fr 1fr}
+ .library .wall p{max-width:260px}
+ .library .wall h2{font-size:36px}
+ .library .actions{gap:12px}
+ .library .actions a{font-size:13px}
+ .benchCopy{padding:25px 24px 12px}
+ .board{padding:16px}
+ .board .chaptersList,.abstract .chaptersList{gap:0 12px}
+ .board .chaptersList a,.abstract .chaptersList a{gap:6px;font-size:13px}
+ .board .chaptersList a svg,.abstract .chaptersList a svg{display:none}
+ .tileTitle{left:16px}
+ .abstract{padding:26px;gap:24px}
+ .related button{gap:14px}
+ .related button b{font-size:16px}
+ .library .tasks button{font-size:14px}
+ .reader .bar{gap:9px}
+}
+@media(max-width:880px){
+ .library,.reader{--gutter:20px}
+ #shell{display:grid;grid-template-columns:1fr auto;gap:9px;padding-top:11px;padding-bottom:10px}
+ .reader #shell,.library #shell{height:auto}
+ #shell nav{grid-column:span 2;grid-row:2;display:flex;justify-content:space-between;gap:0}
+ #shell .word img{width:53px;height:32px}
+ #shell button{height:32px}
+ #shell nav a{justify-content:center;flex:auto;padding:8px 7px;white-space:nowrap}
+ .library .one,.library .desk,.library .bench,.library .abstract{grid-template-columns:1fr;gap:12px}
+ .library .wall{min-height:385px}
+ .library .related{grid-template-columns:1fr}
+ .library .diagram{min-height:300px;height:50vh;max-height:510px}
+ .library .diagram img{object-position:center 45%}
+ .library .deskLeft{padding:22px}
+ .library .deskLeft h1{margin:0 0 12px}
+ .library .deskLeft .cta{margin:16px 0}
+ .library .board{min-height:445px}
+ .library .collection{gap:9px}
+ .library .tileTitle{font-size:16px;left:10px}
+ .library .tile[aria-pressed=true] .tileTitle{font-size:24px}
+ .abstract .chaptersList{margin-top:14px}
+ .openRow{display:grid;grid-template-columns:auto 1fr;gap:10px 15px}
+ .openRow span:first-of-type{width:auto}
+ .openRow .cover{width:68px;height:64px}
+ .openRow b{font-size:17px}
+ .rdesc{grid-column:span 2}
+ .openRow>svg:last-child{display:none}
+ .result{padding:14px;align-items:flex-start}
+ .library .filterrow label{min-width:100%}
+ .library .filterrow{gap:10px;display:grid;grid-template-columns:minmax(0,1fr)}
+ .library .cats button{font-size:13px;padding:8px}
+ .library .update{font-size:12px}
+ .library .heading{gap:6px}
+ .library .heading,.projectbar{margin:22px 0 18px}
+ .library .projectbar .startlinks{margin:0}
+ .library .scene h2{font-size:32px}
+ .library .scene{padding:26px;justify-content:center}
+ .library .arrows{bottom:18px;right:18px}
+ .library .scene .cta{margin-top:15px}
+ .library .desk .tasks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .tasks button{border:1px solid var(--line);border-radius:12px;padding:12px;justify-content:center}
+ .tasks button[aria-pressed=true]{background:var(--pale)}
+ .tasks :is(small,svg){display:none}
+ .reader .bar .brand{font-size:13px}
+ .reader .bar .links a{font-size:12px}
+ .reader .bar #focusMode span{font-size:12px}
+}
+@media(max-width:580px){
+ .library,.reader{--gutter:15px}
+ #shell nav a{font-size:12px;padding:8px 5px}
+ #shell .find kbd{display:none}
+ .library .heading{display:grid}
+ .library .wall{min-height:370px;padding:24px 19px}
+ .wall>.cover{object-position:68% 50%}
+ .wall:before{background:linear-gradient(90deg,#1d120ad6,transparent),linear-gradient(0deg,#180f07aa,transparent 55%)}
+ .library .wall p{font-size:14px;max-width:205px}
+ .library .wall h2{margin:20px 0 14px;font-size:33px}
+ .library .wall .cta{margin-top:24px}
+ .library .actions{justify-content:space-between;gap:8px}
+ .library .actions a{font-size:12px;gap:5px}
+ .library .one .chaptersList{padding:18px 20px 12px}
+ .library .chaptersList a{min-height:45px}
+ .library .startlinks{gap:16px}
+ .library .startlinks a{font-size:12px}
+ .library .related button{gap:12px}
+ .library .related img{width:72px;height:63px}
+ .library .related button b{font-size:15px}
+ .library .related small{font-size:11px}
+ .library .diagram{height:335px}
+ .benchCopy{padding:14px 10px 4px}
+ .library .seg button{font-size:12px}
+ .seg{margin:16px 0 10px}
+ .library .collection{display:grid;grid-template-columns:1fr 1fr}
+ .library .tile{height:116px;border-radius:16px}
+ .library .tile:first-child{grid-column:span 2;height:162px}
+ .library .tile .tileTitle,.library .tile[aria-pressed=true] .tileTitle{font-size:17px;left:12px;bottom:12px}
+ .library .tile:first-child .tileTitle{font-size:23px}
+ .library .tile i{height:31px;width:31px;top:10px;right:10px}
+ .library .tile i svg{width:16px}
+ .library .abstract{padding:18px}
+ .library .abstract h2{font-size:23px}
+ .library .abstract .chaptersList,.library .board .chaptersList{display:flex}
+ .library .abstract p,.deskLeft p,.benchCopy p,.library .scene p{font-size:14px}
+ .library .board{padding:105px 10px 10px}
+ .library .board .chaptersList{padding:14px 16px}
+ .library .deskLeft{padding:14px 8px}
+ .library .tasks button{font-size:12px;padding:11px 4px}
+ .library .scene{padding:25px 18px 74px;min-height:349px;height:auto;justify-content:flex-end}
+ .library .scene:before{background:linear-gradient(0deg,#05090fe8,transparent 120%)}
+ .library .scene h2{font-size:28px}
+ .library .film{grid-template-columns:repeat(8,130px)}
+ .library .filterrow label{min-width:0}
+ .library .cats{gap:2px}
+ .library .cats button{font-size:12px;padding:8px 6px}
+ .library .cta{font-size:13px;padding:12px 17px}
+ .library .results .rdesc{font-size:13px}
+ .reader .bar .modes a{padding:8px 2px;font-size:11px;white-space:normal}
+ .reader .columns{grid-template-columns:minmax(0,1fr)}
+ .reader .pageIn{min-width:0}
+ .reader .bar .links{display:none}
+ .reader .bar{gap:4px}
+ body #sheet section{padding:20px}
+ #shell nav a{letter-spacing:-.035em}
+ #cmd .hits button small{display:none}
+ #backGallery{width:27px;height:27px;bottom:5px;left:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}

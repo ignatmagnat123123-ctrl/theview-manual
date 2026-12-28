@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Согласование апскейла</title>
+<style>
+:root { color-scheme: dark; font: 15px/1.48 "Segoe UI", sans-serif; background: #15191d; color: #e9edf0; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea { font: inherit; }
+button { color: inherit; background: #293037; border: 1px solid #414a52; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { background: #343d46; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #93ddd1; outline-offset: 2px; }
+button[disabled] { opacity: .44; cursor: default; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 24px; border-bottom: 1px solid #343c43; }
+h1 { font-size: 23px; line-height: 1.2; }
+.sub { margin-top: 5px; color: #b9c3cc; font-size: 13px; }
+#download { background: #b7eee2; color: #11302b; border-color: transparent; font-weight: 700; white-space: nowrap; }
+main { display: grid; grid-template-columns: minmax(0,1fr) 345px; min-height: calc(100vh - 82px); }
+.viewer { min-width: 0; padding: 17px; }
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin: 0 0 11px; }
+.toolbar label { display: inline-flex; align-items: center; gap: 7px; color: #d0d7dd; font-size: 13px; }
+.toolbar button[aria-pressed="true"] { background: #326057; border-color: #93ddd1; }
+#hint { font-size: 13px; color: #c0ccd5; min-height: 21px; margin: 9px 0 0; }
+#viewport { overflow: auto; max-height: calc(100vh - 190px); min-height: 240px; background: #101417; border: 1px solid #353e47; }
+#stage { position: relative; width: 100%; }
+#stage.placing { cursor: crosshair; }
+#frame { width: 100%; height: auto; display: block; user-select: none; }
+#rectangles, #pins { position: absolute; inset: 0; pointer-events: none; }
+.region { position: absolute; border: 1px solid var(--accent); box-shadow: 0 0 0 1px #15191dbb; }
+.region.active { border-width: 2px; }
+.tag { position: absolute; inset: 0 auto auto 0; padding: 2px 6px; font-size: 12px; font-weight: 700; color: #172027; background: var(--accent); }
+.pin { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); color: #14222a; background: #fbfcfb; border: 2px solid #263540; border-radius: 18px; min-width: 30px; height: 30px; padding: 1px 6px; font-size: 12px; font-weight: 700; }
+.pin.active, .pin:hover { background: #a4e6dc; }
+aside { border-left: 1px solid #343c43; background: #1e242a; padding: 17px; }
+section + section { border-top: 1px solid #3d464f; margin-top: 18px; padding-top: 16px; }
+h2 { font-size: 16px; margin-bottom: 9px; }
+.items { display: grid; gap: 5px; max-height: 160px; overflow: auto; padding: 2px; }
+.item { text-align: left; padding: 6px 8px; width: 100%; font-size: 13px; }
+.item[aria-pressed="true"] { background: #2b4848; border-color: #77cbbb; }
+.editor { margin-top: 12px; }
+.editor label { display: block; color: #d7dee2; font-size: 13px; margin: 8px 0 4px; }
+.editor input, .editor textarea { color: #edf4f5; background: #15191d; border: 1px solid #4a555e; border-radius: 5px; padding: 6px 8px; width: 100%; }
+.editor textarea { min-height: 86px; resize: vertical; }
+.meta { font-size: 12px; color: #b9c3cc; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+.editor button { margin-top: 8px; font-size: 13px; }
+#feedback { min-height: 16px; margin-top: 10px; color: #b7eee2; font-size: 13px; }
+@media (max-width: 890px) {
+  main { display: block; }
+  aside { border: 0; border-top: 1px solid #343c43; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+  section + section { border: 0; padding-top: 0; margin-top: 0; }
+  #viewport { max-height: 64vh; }
+}
+@media (max-width: 600px) {
+  header, .viewer, aside { padding: 12px; }
+  header { align-items: flex-start; flex-wrap: wrap; }
+  aside { display: block; }
+  section + section { border-top: 1px solid #3d464f; margin-top: 18px; padding-top: 16px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="title"></h1><p class="sub" id="scope"></p></div>
+  <button id="download" disabled>Скачать правки</button>
+</header>
+<main>
+  <div class="viewer">
+    <div class="toolbar">
+      <button id="new" aria-pressed="false">Новая метка</button>
+      <label><input id="show-regions" type="checkbox" checked> Квадраты</label>
+      <label>Масштаб <input id="zoom" type="range" min="100" max="300" step="25" value="100"><output id="zoom-value">100%</output></label>
+    </div>
+    <div id="viewport">
+      <div id="stage">
+        <img id="frame" alt="Кадр для согласования" draggable="false">
+        <div id="rectangles" aria-hidden="true"></div>
+        <div id="pins"></div>
+      </div>
+    </div>
+    <p id="hint">Выбери метку на кадре или добавь новую.</p>
+  </div>
+  <aside>
+    <section>
+      <h2>Комментарии</h2>
+      <div class="items" id="comment-list"></div>
+      <div class="editor" id="comment-editor" hidden>
+        <p id="point-name"></p>
+        <p class="meta" id="point-coordinates"></p>
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" placeholder="Что изменить в этой точке"></textarea>
+        <button id="remove" hidden>Удалить метку</button>
+      </div>
+    </section>
+    <section>
+      <h2>Квадраты</h2>
+      <div class="items" id="region-list"></div>
+      <form class="editor" id="region-editor" hidden>
+        <div class="row">
+          <label>X <input id="region-x" type="number" min="0" step="1" required></label>
+          <label>Y <input id="region-y" type="number" min="0" step="1" required></label>
+          <label>Сторона <input id="region-size" type="number" min="1" step="1" required></label>
+        </div>
+        <button>Применить к квадрату</button>
+      </form>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </section>
+  </aside>
+</main>
+<script id="board-data" type="application/json">{"schema":1,"id":"demo-e5f4cc63bdda","title":"Пример · Фасад","note":"Нажмите «Скачать правки», чтобы сохранить их на компьютере.","width":1536,"height":1024,"source":"cover.png","source_sha256":"e5f4cc63bddac01ea535180106d57ab20468d2303155ead8e4db998a43430e9c","export_name":"demo-review-notes.json","regions":[{"id":"01","name":"Регион 01","x":0,"y":0,"size":640,"color":"#ffd176"},{"id":"02","name":"Регион 02","x":448,"y":0,"size":640,"color":"#7aedd6"},{"id":"03","name":"Регион 03","x":896,"y":0,"size":640,"color":"#c2baff"},{"id":"04","name":"Регион 04","x":0,"y":384,"size":640,"color":"#ff9e87"},{"id":"05","name":"Регион 05","x":448,"y":384,"size":640,"color":"#a6e6a1"},{"id":"06","name":"Регион 06","x":896,"y":384,"size":640,"color":"#9ed6ff"}],"points":[{"title":"Сохранить шаг ламелей","comment":"","region":"01","id":"P1","y":195,"planned":true,"x":302},{"title":"Проверить линию перил","comment":"","region":"02","id":"P2","y":276,"planned":true,"x":743},{"title":"Разделить ветви и отражение","comment":"","region":"03","id":"P3","y":225,"planned":true,"x":1250}],"image":"cover.png"}</script>
+<script>
+'use strict';
+const plan = JSON.parse(document.getElementById('board-data').textContent);
+const $ = id => document.getElementById(id);
+const storageKey = 'theview-review:' + plan.id;
+const copy = items => items.map(item => ({...item}));
+let points = copy(plan.points);
+let regions = copy(plan.regions);
+let activePoint = points[0]?.id;
+let activeRegion = regions[0].id;
+let placing = false;
+try {
+  const draft = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+  if (draft?.board === plan.id && Array.isArray(draft.points) && Array.isArray(draft.regions)) {
+    points = draft.points;
+    regions = draft.regions;
+    activePoint = points[0]?.id;
+  }
+} catch {}
+
+const note = () => points.find(item => item.id === activePoint);
+const region = () => regions.find(item => item.id === activeRegion);
+const percent = (value, size) => (100 * value / size) + '%';
+const pointRegions = point => regions.filter(r =>
+  r.x <= point.x && point.x < r.x + r.size && r.y <= point.y && point.y < r.y + r.size
+).map(r => r.id);
+
+function changes() {
+  const comments = points.flatMap(point => {
+    const base = plan.points.find(p => p.id === point.id);
+    const text = point.comment.trim();
+    if (text === (base?.comment.trim() ?? '')) return [];
+    return [{id: point.id, x: point.x, y: point.y, regions: pointRegions(point),
+             target: point.title, comment: text, existing_mark: point.planned}];
+  });
+  const regionChanges = regions.flatMap(item => {
+    const base = plan.regions.find(r => r.id === item.id);
+    if (base.x === item.x && base.y === item.y && base.size === item.size) return [];
+    return [{id: item.id, x: item.x, y: item.y, size: item.size}];
+  });
+  return {comments, region_changes: regionChanges};
+}
+
+function saveDraft() {
+  try { localStorage.setItem(storageKey, JSON.stringify({board: plan.id, points, regions})); } catch {}
+  const patch = changes();
+  $('download').disabled = patch.comments.length + patch.region_changes.length === 0;
+}
+
+function option(label, selected, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'item';
+  button.textContent = label;
+  button.setAttribute('aria-pressed', String(selected));
+  button.addEventListener('click', action);
+  return button;
+}
+
+function center(x, y) {
+  const area = $('viewport');
+  const stage = $('stage');
+  area.scrollLeft = stage.offsetWidth * x / plan.width - area.clientWidth / 2;
+  area.scrollTop = stage.offsetHeight * y / plan.height - area.clientHeight / 2;
+}
+
+function selectPoint(point, locate = false) {
+  activePoint = point.id;
+  drawPoints();
+  updatePointEditor();
+  if (locate) center(point.x, point.y);
+}
+
+function drawPoints() {
+  const buttons = points.map(point => {
+    const text = point.planned ? point.title : (point.comment.trim() || 'Новая метка');
+    return option(point.id + '  ' + text, activePoint === point.id, () => selectPoint(point, true));
+  });
+  $('comment-list').replaceChildren(...buttons);
+  $('pins').replaceChildren(...points.map(point => {
+    const pin = option(point.id, activePoint === point.id, event => {
+      event.stopPropagation();
+      selectPoint(point);
+    });
+    pin.className = 'pin' + (activePoint === point.id ? ' active' : '');
+    pin.title = point.title;
+    pin.setAttribute('aria-label', 'Метка ' + point.id);
+    pin.style.left = percent(point.x, plan.width);
+    pin.style.top = percent(point.y, plan.height);
+    return pin;
+  }));
+}
+
+function updatePointEditor() {
+  const point = note();
+  $('comment-editor').hidden = !point;
+  if (!point) return;
+  const matches = pointRegions(point);
+  $('point-name').textContent = point.id + '  ' + point.title;
+  $('point-coordinates').textContent = 'X ' + point.x + ' · Y ' + point.y +
+    (matches.length ? ' · Квадраты ' + matches.join(', ') : '');
+  $('comment').value = point.comment;
+  $('remove').hidden = point.planned;
+}
+
+function drawRegions() {
+  $('region-list').replaceChildren(...regions.map(item => option(
+    item.id + '  ' + item.name, activeRegion === item.id, () => {
+      activeRegion = item.id;
+      drawRegions();
+      center(item.x + item.size / 2, item.y + item.size / 2);
+    }
+  )));
+  $('rectangles').replaceChildren(...regions.map(item => {
+    const box = document.createElement('div');
+    box.className = 'region' + (item.id === activeRegion ? ' active' : '');
+    box.style.left = percent(item.x, plan.width);
+    box.style.top = percent(item.y, plan.height);
+    box.style.width = percent(item.size, plan.width);
+    box.style.height = percent(item.size, plan.height);
+    box.style.setProperty('--accent', item.color);
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = item.id;
+    box.append(tag);
+    return box;
+  }));
+  const item = region();
+  $('region-editor').hidden = !item;
+  if (item) {
+    $('region-x').value = item.x;
+    $('region-y').value = item.y;
+    $('region-size').value = item.size;
+  }
+}
+
+function setPlacing(value) {
+  placing = value;
+  $('new').setAttribute('aria-pressed', String(value));
+  $('stage').classList.toggle('placing', value);
+  $('hint').textContent = value ? 'Щёлкни по месту на кадре.' : 'Выбери метку на кадре или добавь новую.';
+}
+
+$('title').textContent = plan.title;
+document.title = plan.title + ' · Согласование';
+$('scope').textContent = plan.width + ' × ' + plan.height + ' px' + (plan.note ? ' · ' + plan.note : '');
+$('frame').src = plan.image;
+$('new').addEventListener('click', () => setPlacing(!placing));
+document.addEventListener('keydown', event => { if (event.key === 'Escape') setPlacing(false); });
+$('stage').addEventListener('click', event => {
+  if (!placing) return;
+  const bounds = $('stage').getBoundingClientRect();
+  const coordinate = (value, origin, span, size) =>
+    Math.max(0, Math.min(size - 1, Math.floor((value - origin) * size / span)));
+  let number = 1;
+  while (points.some(p => p.id === 'N' + number)) number++;
+  const point = {id: 'N' + number, title: 'Новая метка', comment: '', planned: false,
+                 x: coordinate(event.clientX, bounds.left, bounds.width, plan.width),
+                 y: coordinate(event.clientY, bounds.top, bounds.height, plan.height)};
+  points.push(point);
+  setPlacing(false);
+  selectPoint(point);
+  saveDraft();
+  $('comment').focus();
+});
+$('comment').addEventListener('input', () => {
+  const point = note();
+  if (!point) return;
+  point.comment = $('comment').value;
+  drawPoints();
+  saveDraft();
+});
+$('remove').addEventListener('click', () => {
+  if (!note() || note().planned) return;
+  points = points.filter(item => item.id !== activePoint);
+  activePoint = points[0]?.id;
+  drawPoints();
+  updatePointEditor();
+  saveDraft();
+});
+$('show-regions').addEventListener('change', event => {
+  $('rectangles').hidden = !event.target.checked;
+});
+$('zoom').addEventListener('input', event => {
+  const value = event.target.value + '%';
+  $('stage').style.width = value;
+  $('zoom-value').textContent = value;
+  if (note()) center(note().x, note().y);
+});
+$('region-editor').addEventListener('submit', event => {
+  event.preventDefault();
+  const x = $('region-x').valueAsNumber;
+  const y = $('region-y').valueAsNumber;
+  const size = $('region-size').valueAsNumber;
+  if (![x, y, size].every(Number.isInteger) || x < 0 || y < 0 || size < 1 ||
+      x + size > plan.width || y + size > plan.height) {
+    $('feedback').textContent = 'Квадрат должен целиком помещаться в исходный кадр.';
+    return;
+  }
+  Object.assign(region(), {x, y, size});
+  drawRegions();
+  updatePointEditor();
+  saveDraft();
+  $('feedback').textContent = 'Квадрат обновлён.';
+});
+$('download').addEventListener('click', () => {
+  const result = {schema: 1, board_id: plan.id, source: plan.source, source_sha256: plan.source_sha256,
+                  source_size: [plan.width, plan.height], ...changes()};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], {type: 'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = plan.export_name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  $('feedback').textContent = 'Правки скачаны. Пришли JSON в чат или укажи путь к файлу.';
+});
+drawRegions();
+drawPoints();
+updatePointEditor();
+saveDraft();
+</script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ru">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; img-src 'self' file: data:">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ведомость отделки · отчёт 01</title>
+<style>
+ :root{color-scheme:light;--paper:#f7f5f0;--surface:#fffdf9;--ink:#232c27;--quiet:#555f58;--rule:#dcded3;--accent:#244d3d}
+ *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+ a{color:var(--accent);text-underline-offset:3px}button,input,select,textarea{font:inherit}button,summary{cursor:pointer}
+ :focus-visible{outline:2px solid #437561;outline-offset:4px}
+ header,main,footer{max-width:1308px;margin:auto;padding-inline:clamp(18px,5vw,68px)}
+ header{padding-top:38px;padding-bottom:26px;display:flex;justify-content:space-between;gap:20px;align-items:end}
+ header p{color:var(--quiet);margin:0 0 7px}h1,h2,p{margin-top:0}h1{font-size:clamp(33px,5vw,56px);line-height:1.02;letter-spacing:-.045em;margin-bottom:0}
+ nav a{display:inline-block;white-space:nowrap;padding:7px 0}
+ .tools{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(145px,1fr) auto;align-items:end;gap:13px;padding:16px 0 20px;border-block:1px solid var(--rule);margin-bottom:18px}
+ label{display:block;font-weight:600}label>input,label>select,label>textarea{display:block;margin-top:5px;width:100%}
+ input,select,textarea{border:1px solid #bdc5b8;border-radius:6px;background:var(--surface);color:var(--ink);padding:8px 10px}
+ textarea{min-height:84px;resize:vertical}.count{margin:0 0 8px;color:var(--quiet)}
+ .material{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:clamp(16px,3vw,26px);margin-bottom:14px}
+ .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,46%);gap:clamp(18px,4vw,46px)}
+ .code{font-weight:650;color:var(--accent);margin-bottom:5px}.zone,.kind,.notice{color:var(--quiet)}
+ h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.026em;line-height:1.13;margin-bottom:9px}
+ .zone{margin-bottom:15px}.refs{display:flex;flex-wrap:wrap;gap:6px 13px}
+ .previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));align-items:start;gap:12px}
+ figure{margin:0}.swatch{display:block;width:100%;padding:0;border:1px solid #d7d9cf;background:#eeeee7;border-radius:6px;overflow:hidden}
+ .swatch img{display:block;width:100%;height:clamp(108px,14vw,180px);object-fit:contain;background:#f0f0e9}
+ .swatch img[data-fit="cover"]{object-fit:cover}
+ figcaption{margin-top:7px;line-height:1.3}.kind{display:block;font-size:13px;margin-bottom:3px}
+ .missing{border:1px dashed #b9c1b5;background:#f6f6ef;padding:14px;border-radius:6px}
+ .missing p{margin:0 0 4px}.notice{margin-bottom:0}.links{margin-top:8px;display:grid;gap:3px}
+ details{border-top:1px solid var(--rule);margin-top:17px;padding-top:10px}
+ summary{font-weight:650;color:var(--accent)}.detail-inner{max-width:75ch;padding-top:12px}
+ .plan dl{margin:12px 0 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+ .plan dt{font-weight:700;margin-bottom:3px}.plan dd{margin:0;max-width:66ch}
+ .detail-inner p{margin-bottom:8px}.comment{margin-top:12px}
+ .controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px}.status{color:var(--quiet);margin:0}
+ .action{background:var(--accent);color:white;border:1px solid var(--accent);border-radius:6px;padding:7px 12px}
+ footer{padding-top:12px;padding-bottom:42px}.review-ui{padding-top:10px}
+ dialog{width:min(94vw,900px);max-height:90vh;border:0;border-radius:12px;padding:14px;background:var(--surface)}
+ dialog::backdrop{background:#17221dc4}dialog img{display:block;max-width:100%;max-height:72vh;margin:10px auto 0}
+ @media(max-width:690px){header{align-items:start;flex-direction:column;padding-top:23px}.row,.plan dl{grid-template-columns:1fr;gap:15px}.tools{grid-template-columns:1fr 1fr}.count{grid-column:1/-1;margin:0}.swatch img{height:140px}}
+ @media(max-width:390px){.tools{grid-template-columns:1fr}}
+ [hidden]{display:none!important}.board-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.board-tools button,.jump{background:#fffdf9;color:#244d3d;border:1px solid #aebbac;border-radius:6px;padding:6px 10px}.board-tools label:has(input[type=checkbox]){display:flex;align-items:center;gap:5px}.board-tools input[type=checkbox]{width:auto;margin:0}.board-tools [aria-pressed=true]{background:#244d3d;color:white}
+ #pan{height:min(75vh,780px);position:relative;overflow:clip;touch-action:none;cursor:grab;background-color:#eeeee7;background-image:radial-gradient(#c2c6bb 1px,transparent 1px);background-size:20px 20px;border:1px solid var(--rule)}#canvas{position:absolute;left:0;top:0;transform-origin:0 0;isolation:isolate;display:grid;width:max-content;align-items:start;grid-template-columns:285px 490px 300px;gap:45px;padding:20px}
+ .sheet,.place{background:#fffdf9;border:1px solid var(--rule);border-radius:8px;padding:12px}.place{margin-bottom:14px}.sheet h3,.place h3{margin:0 0 7px}.sheet .swatch img{height:auto}.place img{height:90px;object-fit:contain}.map{position:relative}.pin{position:absolute;transform:translate(-50%,-50%);background:#244d3d;color:white;border-radius:50%;border:2px solid white;width:28px;height:28px;z-index:2}.jump{font-size:13px}.boundary{border-top:1px solid var(--rule);margin-top:12px;padding-top:6px}.boundary h4{margin:4px 0}.boundary:focus{outline:3px solid #478060}#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#wires path{fill:none;stroke:#43715c;stroke-width:1.6}
+ #pan.moving,#pan.moving *{cursor:grabbing!important;user-select:none}#pan img{user-select:none;-webkit-user-drag:none}
+ #board.expanded{position:fixed;inset:0;z-index:10;background:var(--paper);display:flex;flex-direction:column;padding:8px}
+ #board.expanded .board-tools{margin:0 0 8px}#board.expanded #pan{flex:1;height:auto;min-height:0}
+ #scale-label{min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}#expand{margin-left:auto}
+@font-face{font-family:TV;src:local("Cormorant SemiBold"),local("Cormorant-SemiBold"),local("Cormorant Infant SemiBold");font-weight:600}
+:root{--ink:#292e25;--accent:#475939;--rule:#deded4;--quiet:#666c60;--paper:#f6f4ee;--surface:white;--display:TV,Cormorant,Georgia,serif}
+body{font:14px/1.5 Inter,"Segoe UI",sans-serif}body:has(dialog[open]){overflow:hidden}
+header,main,footer{width:min(92%,1600px);max-width:none;padding-inline:0;margin:auto}
+header,.brand,.head,.tools,#filters,.split,.actions,.stages{display:flex;align-items:center;gap:16px}
+header,.head,.split{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--rule);padding:0;font-size:13px}
+.brand b{font-size:21px;letter-spacing:-1.3px}.brand b span{font-weight:400}.brand>span{border-left:1px solid #ccc;padding-left:16px}
+.stages{gap:26px;color:var(--quiet)}.stages b{border-bottom:2px solid var(--accent);padding:25px 0;color:var(--accent)}
+.stages a{text-decoration:none}#save-state{color:var(--quiet);text-align:right}
+.head{margin:34px 0 25px;align-items:end;flex-wrap:wrap}
+h1,h2,.place h3{font:600 clamp(38px,4.35vw,68px)/1.04 var(--display);letter-spacing:-.02em}
+h2,.place h3{font-size:clamp(24px,2.1vw,36px);line-height:1.12}
+#project,.cap{font:600 10.5px/1.4 Inter,"Segoe UI",sans-serif;letter-spacing:1.45px;text-transform:uppercase;color:var(--quiet);margin-bottom:8px;display:block}
+#project{color:var(--accent);margin-bottom:10px;overflow-wrap:anywhere}
+#modes{margin:0;gap:26px;font-size:15px}
+#modes button,#filters button,.textbtn,.x{border:none;background:none;border-radius:0;color:var(--quiet);padding:7px 0;border-bottom:2px solid transparent}
+#modes button[aria-pressed=true],#filters button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:600}
+sup{font-size:10px;margin-left:5px}button:hover,a:hover{filter:brightness(.85);text-decoration:underline;text-underline-offset:4px}
+.tools{flex-wrap:wrap;border-bottom:0;font-size:13px;padding:13px 0 16px;margin:0}
+#filters{margin-right:auto;gap:22px;flex-wrap:wrap}.tools input,.tools select{padding:5px 0;border:none;background:none;max-width:180px;border-radius:0}.tools input{border-bottom:1px solid #ced0c5}.count{margin:0;font-size:12px}
+#items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:24px}
+.material,.sheet,.place,dialog{border:1px solid var(--rule);border-radius:16px;background:white;padding:21px;min-width:0;overflow-wrap:anywhere}
+.material{display:flex;flex-direction:column;margin:0}.material h2{margin:13px 0 5px}.code{margin:0;font-size:12px;letter-spacing:1.3px}
+.zone{margin:0;font-size:13px}.tag{font-size:12px;color:var(--quiet)}.tag:before{content:'●';color:#99a88e;margin-right:7px;font-size:10px}
+.tag.missing-sample,.tag.revise,.tag.missing-sample:before,.tag.revise:before{color:#995825}.tag.approved:before{color:#466934}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 16px}.pair>div{min-width:0}
+.thumb{position:relative;display:grid;place-items:center;width:100%;height:clamp(130px,11.3vw,208px);border:0;background:#f6f5f0;color:var(--quiet);padding:0;border-radius:9px;overflow:hidden}
+.thumb img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}.thumb img[data-fit=cover]{object-fit:cover}
+button.thumb:after{content:'↗';position:absolute;right:6px;bottom:6px;background:#ffffffed;width:24px;line-height:24px;border-radius:50%}
+.empty{font-size:13px;text-align:center;padding:8px;background:repeating-linear-gradient(130deg,#f7f6f2,#f7f6f2 6px,#eeede7 7px)}
+.proposal{flex:1;min-height:84px;margin:0 0 13px}.proposal b{display:block;color:var(--accent);margin-bottom:5px;font-weight:600;font-size:12px}
+.split.linksbar{border-top:1px solid var(--rule);padding:5px 0}
+.textbtn,.x{color:var(--accent);font-weight:550;font-size:13px}
+.actions{gap:8px;flex-wrap:wrap}.action,.secondary{padding:11px 15px;border-radius:9px;font-size:13px;font-weight:550}
+.actions .action,.actions button:only-child{flex:1}.secondary{background:white;border:1px solid var(--rule);color:var(--ink)}button:disabled{opacity:.6;cursor:wait}
+#demo-note{font-size:12px;margin:10px 0 28px}.status{font-size:12px}.status:empty{display:none}
+dialog{color:var(--ink);width:min(92vw,820px);padding:26px}dialog::backdrop{background:#1b221c85}dialog .swatch img{margin:0;width:100%}dialog img{max-width:100%}
+dialog .x{padding:4px 10px;font-size:22px}.refs{margin:8px 0 13px;font-size:13px}
+dialog h2{margin:4px 0 10px}dialog .detail-inner{max-width:none}.comment label{margin:8px 0}.comment textarea{min-height:68px}
+#pan{border-radius:16px;background:var(--paper);border:0}
+#canvas{grid-template-columns:305px 510px 338px;gap:28px;padding:6px}
+.sheet,.place{padding:17px}.sheet{min-height:360px}.sheet img,.swatch{border-radius:9px}
+.sheet .swatch,.place .swatch{border:0}.sheet p,.boundary p{font-size:13px;color:var(--quiet)}
+.place h3{font-size:25px;margin-top:8px}.place figure{margin:10px 0}.place .swatch img{height:92px}
+#board .board-tools button,.jump{color:var(--accent);background:white;border:1px solid var(--rule);border-radius:8px}
+.jump{display:block;text-align:left}.pin{background:var(--accent);box-shadow:0 1px 5px #1113}.boundary h4{font-size:15px}.boundary .action{width:100%}
+.boundary details{margin:5px 0;padding:5px 0;border:0;font-size:13px}.boundary .comment{margin:0}
+#board-view{max-width:100%}.board-tools>label{max-width:100%}
+@media(max-width:1090px){#items{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{gap:10px}#filters{gap:15px}.stages{gap:14px}}
+@media(max-width:740px){#items{grid-template-columns:1fr}.material{padding:16px}header{flex-direction:row;flex-wrap:wrap;gap:4px;padding:10px 0;height:auto}.brand{gap:8px}.stages{order:3;flex-basis:100%}.stages b{padding:6px 0}.head{margin:24px 0 15px;gap:14px}.thumb{height:155px}.proposal{min-height:0}#filters{gap:3px 14px;flex-basis:100%}.tools input,.tools select{max-width:42vw}dialog{padding:16px}.pair .cap{font-size:10px;letter-spacing:.8px}.split{gap:8px}#save-state{max-width:46%}}
+#modes{display:flex;align-items:center;flex-wrap:wrap}#board .board-tools label:has(select){display:flex;align-items:center;gap:12px;min-width:0}#board-view{margin:0;min-width:0}
+
+</style>
+</head>
+<body><a style="display:block;padding:10px 4%;background:#fff1df" href="../materials.html#step3">← В инструкцию · Пример формы 01</a>
+<header>
+ <div class="brand"><b>THE<span>VIEW</span></b><span>Материалы</span></div>
+ <div class="stages"><b>01　Подбор</b><a id="sample-link" hidden>02　Образцы</a>
+ <nav id="results-nav" aria-label="Разделы проекта" hidden><a>03　В интерьере</a></nav></div>
+ <span id="save-state" role="status">Загрузка…</span>
+</header>
+<main>
+ <div class="head"><div><p id="project" hidden></p><h1>Ведомость отделки</h1></div>
+ <nav id="modes" aria-label="Представление отчёта" hidden><button id="materials-mode" aria-pressed="true">Материалы</button><button id="board-mode" aria-pressed="false">Планы и развёртки</button></nav></div>
+ <div class="tools">
+ <div id="filters"></div>
+ <select aria-label="Помещение" id="zone"><option value="">Все помещения</option></select><input id="query" type="search" aria-label="Поиск по отделке" placeholder="Поиск по отделке">
+  <p class="count" id="count" role="status"></p>
+ </div>
+
+ <div id="items"></div>
+ <section id="board" hidden><div class="board-tools"><label>Вид <select id="board-view"></select></label><button id="smaller" aria-label="Уменьшить масштаб">−</button><output id="scale-label" aria-label="Масштаб">100%</output><button id="larger" aria-label="Увеличить масштаб">+</button><button id="fit">Вписать</button><label><input type="checkbox" id="lines" checked> Выноски</label><button id="expand" aria-pressed="false">На весь экран</button></div><div id="pan" tabindex="0" aria-label="Полотно. Колесо меняет масштаб, перетаскивание перемещает доску." title="Колесо — масштаб, перетаскивание — перемещение"><div id="canvas"></div></div></section>
+ <p id="demo-note" class="notice" hidden>Демонстрация · нейтральные данные</p>
+</main>
+<footer id="review-panel" hidden>
+ <button id="review" class="action">Пересмотреть замечания</button>
+ <div id="review-status" class="review-ui" role="status"></div>
+</footer>
+<dialog id="zoom" aria-label="Образец отделки">
+ <form method="dialog"><button>Закрыть</button></form>
+ <img alt="">
+</dialog>
+<script>
+ const el=id=>document.getElementById(id);
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const safeUrl=url=>/^\.\/[a-z-]+\.svg$/.test(url||'')?url:'';
+ const sourceLink=(url,name)=>safeUrl(url)?`<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(name)} ↗</a>`:esc(name);
+ let data,state;
+ const demoKey=()=>location.pathname+'#materials-01-demo:'+data.project;
+ let saving=Promise.resolve();
+ const feedback=card=>state.values['01:'+card.id]||{};
+ const option=(value,selected,title=value)=>`<option value="${esc(value)}"${value===selected?' selected':''}>${esc(title)}</option>`;
+ const planFields={base:'Основа материала',layout:'Раскладка и FloorGenerator',mapping:'UV и проверка в сцене',image_generation:'Генерация изображений'};
+ function plan(implementation,expanded){
+  if(!implementation)return '';
+  const entries=Object.entries(planFields).map(([key,label])=>`<div><dt>${label}</dt><dd>${esc(implementation[key])}</dd></div>`).join('');
+  return `<details class="plan"${expanded?' open':''}><summary>План реализации</summary><dl>${entries}</dl></details>`;
+ }
+ function preview(p) {
+  return `<figure><button class="swatch" type="button" data-image="${esc(safeUrl(p.image))}" aria-label="Увеличить: ${esc(p.title)}"><img loading="lazy" src="${esc(safeUrl(p.image))}" alt="${esc(p.title)}" data-fit="${p.fit==='cover'?'cover':'contain'}"></button><figcaption><span class="kind">${esc(p.kind)}</span>${p.url?sourceLink(p.url,p.title):esc(p.title)}</figcaption></figure>`;
+ }
+ const statuses={draft:'Ожидает решения',approved:'Согласовано',revise:'На правку'};
+ const actions={draft:'Сохранить как черновик',approved:'Согласовать',revise:'Вернуть на правку'};
+ function statusSelect(name,value,title){
+  return `<label>${title}<select name="${name}">${Object.entries(actions).map(([id,label])=>option(id,value||'draft',label)).join('')}</select></label>`;
+ }
+ const placeKey=id=>'01:surface/'+encodeURIComponent(id);
+ function isMaterialSample(p){
+  return !!safeUrl(p.image)&&(p.role==='target'||p.role==='candidate'||(p.role==='demo'&&data.demo===true));
+ }
+ function hasSample(m,candidate){
+  return !!candidate&&m.previews.some(p=>p.candidate_id===candidate&&isMaterialSample(p));
+ }
+ async function visiblePixels(images,urls){
+  for(const img of images){
+   if(!urls.includes(img.getAttribute('src')))continue;
+   img.loading='eager';
+   try{
+    await img.decode();
+    if(img.isConnected && img.naturalWidth>0 && img.naturalHeight>0)return true;
+   }catch{/* A failed image may have another usable preview for this variant. */}
+  }
+  return false;
+ }
+ function materialPreviews(m){
+  const images=m.previews.filter(p=>safeUrl(p.image));
+  const ranked=p=>p.role==='target'?0:isMaterialSample(p)?1:2;
+  const figures=images.sort((a,b)=>ranked(a)-ranked(b)).map(p=>{
+   const role=p.role==='target'?'Материал по ТЗ':p.role==='candidate'?'Предлагаемый вариант':'';
+   return preview(role?{...p,kind:[role,p.kind].filter(Boolean).join(' · ')}:p);
+  }).join('');
+  const missing=m.sample_revision&&!images.some(p=>p.role==='target'||(data.demo===true&&p.role==='demo'));
+  return (missing?'<p class="missing">Требуется изображение реального образца по ТЗ.</p>':'')+figures;
+ }
+ function materialFields(m){
+  const saved=feedback(m);
+  const current=(saved.sample_revision??null)===(m.sample_revision??null);
+  const candidate=(current?saved.candidate:undefined)??m.proposed_candidate??(m.candidates.length===1?m.candidates[0].id:'');
+  const valid=m.candidates.some(c=>c.id===candidate)&&hasSample(m,candidate);
+  return {candidate,comment:(current?saved.comment:undefined)??m.proposal??'',
+   sample_status:(current?saved.sample_status:undefined)==='approved'&&!valid?'draft':
+    (current?saved.sample_status:undefined)??(valid?'approved':'revise')};
+ }
+ function sampleDecision(m){
+  const d=feedback(m);
+  if(d.sample_revision!==m.sample_revision||(d.sample_status==='approved'&&!hasSample(m,d.candidate)))return 'draft';
+  return d.sample_status;
+ }
+ const categories={all:'Все',draft:'На согласование',revise:'На правку',approved:'Согласовано','missing-sample':'Нет образца'};
+ let filter='all';
+ function category(m){
+  if(!m.sample_revision||!m.candidates.some(c=>hasSample(m,c.id)))return 'missing-sample';
+  return sampleDecision(m)||'draft';
+ }
+ function viewOf(m){
+  const b=data.scene_board;if(!b)return [];
+  const ids=new Set(b.surfaces.filter(s=>s.material_id===m.id).map(s=>s.id));
+  const result=new Map();
+  for(const view of b.views)for(const pin of view.pins){
+    if(ids.has(pin.surface_id)&&!result.has(pin.surface_id))result.set(pin.surface_id,{view,spot:pin.surface_id});
+  }
+  return [...result.values()];
+ }
+ function galleryCard(m,title,decision,detail){
+  const cat=category(m),missing=cat==='missing-sample',code=m.brief_code||m.code||m.id;
+  const places=viewOf(m),first=places.find(x=>safeUrl(x.view.image))||places[0];
+  const goto=first?'data-view="'+esc(first.view.id)+'" data-surface="'+esc(first.spot)+'"':'';
+  const n=places.length,plural=n%10===1&&n%100!==11?'участок':n%10>=2&&n%10<=4&&![12,13,14].includes(n%100)?'участка':'участков';
+  const candidate=m.candidates.find(c=>c.id===decision.candidate);
+  const selected=m.previews.find(p=>p.candidate_id===decision.candidate&&isMaterialSample(p));
+  const image=selected||m.previews.find(p=>p.role==='target'&&isMaterialSample(p));
+  const canApprove=!missing&&selected&&candidate&&cat==='draft';
+  const target=decision.candidate!==m.proposed_candidate&&candidate?(candidate.variant||candidate.title):m.proposal;
+  const label=cat==='approved'?'Согласовано ✓':cat==='revise'?'На правке':canApprove?'Согласовать образец':'Выбрать вариант';
+  return `<article class="material" id="${esc(m.id)}">
+   <div class="split"><span class="code">${esc(code)}</span><span class="tag ${cat}">${categories[cat]}</span></div>
+   <h2>${esc(title)}</h2><p class="zone">${esc([...m.zones,m.surface].filter(Boolean).join(' · '))}</p>
+   <div class="pair"><div><span class="cap">${selected?'Образец':'По ТЗ'}</span>
+    ${image?`<button class="thumb" data-info aria-label="Открыть образец"><img src="${esc(image.image)}" alt="${esc(image.title)}" data-fit="${image.fit==='cover'?'cover':'contain'}" loading="lazy"></button>`:'<div class="thumb empty">Нужен исходник</div>'}</div>
+    <div><span class="cap">Место отделки</span>${first&&safeUrl(first.view.image)?`<button class="thumb" ${goto} aria-label="Перейти к участку"><img loading="lazy" src="${esc(first.view.image)}" alt="${esc(first.view.title)}"></button>`:'<div class="thumb empty">Нет привязки</div>'}</div></div>
+   <p class="proposal"><b>${missing?'Что уточнить':cat==='revise'?'На правку':cat==='approved'?'Выбранный вариант':'Предложение'}</b>${esc(missing?(m.question||m.preview_note||m.proposal):(cat==='revise'?decision.comment:target)||m.requirement)}</p>
+   <div class="split linksbar"><button class="textbtn" data-info>ТЗ и детали ›</button>${n?`<button class="textbtn" ${goto}>${n} ${plural} ↗</button>`:''}</div>
+   <div class="actions">${missing?'':`<button class="action" ${canApprove?'data-quick':'data-info'}>${label}</button>`}<button class="secondary" data-info>${missing?'Уточнить по ТЗ':'Изменить'}</button></div>
+   <p class="quick-status status" role="status"></p>
+   <dialog class="details" aria-label="Детали материала"><div class="split"><b class="code">${esc(code)}</b><button class="x" data-close aria-label="Закрыть">×</button></div>${detail}</dialog>
+  </article>`;
+ }
+ function syncCounts(cards){
+  el('filters').innerHTML=Object.entries(categories).map(([k,name])=>`<button data-filter="${k}" aria-pressed="${filter===k}">${name}<sup>${cards.filter(m=>k==='all'||category(m)===k).length}</sup></button>`).join('');
+ }
+ function saved(form,key){
+  el('save-state').textContent=data.demo?'Демо · в этой вкладке':'Сохранено ✓';
+  if(form.dataset.place){
+    const tag=form.closest('.boundary').querySelector('.place-status');
+    tag.textContent=statuses[state.values[key].placement_status];
+    form.querySelector('details').open=false;
+    form.querySelector('.action').textContent='Сохранить решение';
+  }else if(!boardMode){
+    const id=form.dataset.id;
+    form.closest('dialog').close();
+    render();el(id)?.querySelector('[data-info]')?.focus({preventScroll:true});
+  }
+ }
+ document.querySelector('main').addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.hasAttribute('data-filter')){filter=b.dataset.filter;render();return}
+   if(b.hasAttribute('data-close')){b.closest('dialog').close();return}
+   const card=b.closest('article.material');if(!card)return;
+   const box=card.querySelector('dialog');
+   if(b.hasAttribute('data-info')){box.showModal();box.scrollTop=0;return}
+   if(b.hasAttribute('data-quick')){
+     const form=box.querySelector('form[data-id]'),m=data.cards.find(c=>c.id===form.dataset.id);
+     const d=materialFields(m);
+     if(form.elements.candidate.value!==d.candidate||form.elements.comment.value!==d.comment||form.elements.sample_status.value!=='approved'){box.showModal();return}
+     form.requestSubmit();
+   }
+ });
+
+
+ let boardMode=false, scale=1, offsetX=0, offsetY=0, fitted=true, activeView;
+ function setMode(on){if(!on&&el('board').classList.contains('expanded'))el('expand').click();boardMode=on;el('filters').hidden=on;el('board').hidden=!on;el('items').hidden=on;
+  el('materials-mode').setAttribute('aria-pressed',String(!on));el('board-mode').setAttribute('aria-pressed',String(on));render();}
+ function drawWires(){
+  const svg=el('wires');if(!svg)return;
+  svg.replaceChildren();if(!el('lines').checked)return;
+  const box=svg.getBoundingClientRect();if(!box.width)return;
+  const sx=svg.clientWidth/box.width,sy=svg.clientHeight/box.height;
+  el('canvas').querySelectorAll('.pin').forEach(pin=>{
+   const a=pin.getBoundingClientRect(),b=el('place-'+pin.dataset.slot).getBoundingClientRect();
+   const x=(a.right-box.left)*sx,y=(a.top+a.height/2-box.top)*sy,end=(b.left-box.left)*sx,top=(b.top-box.top)*sy+20;
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+   path.setAttribute('d',`M ${x} ${y} C ${end-30} ${y}, ${end-30} ${top}, ${end} ${top}`);svg.append(path);
+  });
+ }
+ function paintCamera(){
+  el('canvas').style.transform='translate('+offsetX+'px,'+offsetY+'px) scale('+scale+')';
+  el('scale-label').value=Math.round(scale*100)+'%';
+  pan.style.backgroundPosition=offsetX+'px '+offsetY+'px';
+ }
+ function zoomBoard(value,x=pan.clientWidth/2,y=pan.clientHeight/2){
+  const next=Math.max(.04,Math.min(8,value));
+  offsetX=x-(x-offsetX)*next/scale;
+  offsetY=y-(y-offsetY)*next/scale;
+  scale=next;fitted=false;paintCamera();
+ }
+ function fitBoard(){
+  if(!boardMode||!pan.clientWidth||!pan.clientHeight)return;
+  const canvas=el('canvas');
+  scale=Math.max(.04,Math.min(1.25,(pan.clientWidth-20)/canvas.offsetWidth,(pan.clientHeight-20)/canvas.offsetHeight));
+  offsetX=(pan.clientWidth-canvas.offsetWidth*scale)/2;
+  offsetY=(pan.clientHeight-canvas.offsetHeight*scale)/2;
+  fitted=true;paintCamera();
+ }
+ function revealPlace(id){
+  const target=el(id);if(!target)return;
+  const box=target.getBoundingClientRect(),frame=pan.getBoundingClientRect();
+  const centerX=(box.left+box.width/2-frame.left-pan.clientLeft-offsetX)/scale;
+  const centerY=(box.top+Math.min(box.height/2,100*scale)-frame.top-pan.clientTop-offsetY)/scale;
+  scale=Math.max(1,scale);fitted=false;
+  offsetX=pan.clientWidth/2-centerX*scale;
+  offsetY=pan.clientHeight/2-centerY*scale;
+  paintCamera();target.focus({preventScroll:true});
+ }
+ function hasMarker(view,pin){return !!safeUrl(view.image)&&[pin?.x,pin?.y].every(n=>Number.isFinite(n)&&n>=0&&n<=100)}
+ function renderBoard(q,zone){
+  const board=data.scene_board;
+  const findSurface=pin=>board.surfaces.find(s=>s.id===pin.surface_id);
+  const views=board.views.filter(v=>(!zone||zone===v.zone)&&[v.title,v.zone,...v.pins.map(pin=>{
+   const s=findSurface(pin),m=data.cards.find(c=>c.id===s?.material_id);return [s?.label,m?.code,m?.title].join(' ');
+  })].join(' ').toLocaleLowerCase().includes(q));
+  const selected=el('board-view').value;
+  el('board-view').innerHTML=views.map(v=>option(v.id,selected,v.zone+' · '+v.title)).join('');
+  el('count').textContent=`Видов: ${views.length} из ${board.views.length}`;
+  const v=views.find(v=>v.id===el('board-view').value);
+  if(!v){el('canvas').textContent='Для этого выбора нет видов из Max.';return;}
+  if(activeView!==v.id){activeView=v.id;fitted=true;}
+  const pins=[],cards=[],byMaterial=new Map();
+  v.pins.forEach((pin,i)=>{
+   const spot=findSurface(pin),m=data.cards.find(c=>c.id===spot?.material_id);
+   if(!spot||!m){cards.push('<p>Требуется привязка метки к материалу.</p>');return;}
+   if(hasMarker(v,pin))pins.push(`<button class="pin" data-slot="${i}" style="left:${pin.x}%;top:${pin.y}%" aria-label="${esc(spot.label)}">${i+1}</button>`);
+   const d=state.values[placeKey(spot.id)]||{};
+   const current=d.placement_revision===spot.revision&&d.material_id===m.id&&d.scene===board.scene&&d.scene_version===board.version?d:{};
+   if(!byMaterial.has(m.id))byMaterial.set(m.id,[]);
+   byMaterial.get(m.id).push(`<section class="boundary" id="place-${i}" tabindex="-1"><h4>${i+1} · ${esc(spot.label)}</h4><span class="place-status tag">${statuses[current.placement_status]||"На согласование"}</span><p>${esc(spot.binding)} ${esc(spot.question||'')}</p>
+    ${data.demo&&!data.scene_board?'':`<form class="comment" data-place="${esc(spot.id)}"><details><summary>Изменить решение или добавить комментарий</summary>${statusSelect('placement_status',current.placement_status??(spot.question||!spot.binding||!hasMarker(v,pin)?'revise':'approved'),'Решение по границам')}<label>Решение по участку<textarea name="comment">${esc(current.comment??spot.proposal??spot.question??spot.label)}</textarea></label></details><button class="action">${current.placement_status?"Сохранить решение":spot.question||!spot.binding||!hasMarker(v,pin)?"Вернуть на правку":"Согласовать границы"}</button><p class="status" role="status"></p></form>`}</section>`);
+  });
+  for(const [id,sections] of byMaterial){
+   const m=data.cards.find(c=>c.id===id);
+   const samples=materialPreviews(m);
+   cards.push(`<article class="place"><p class="code">${esc(m.code)}</p><h3>${esc(m.title)}</h3>${samples||'<p>Требуется образец</p>'}<button class="jump" data-material="${esc(id)}">Материал · ${esc((feedback(m).sample_revision===m.sample_revision&&feedback(m).sample_status?statuses[sampleDecision(m)]:null)||'Предложено')} →</button>${sections.join('')}</article>`);
+  }
+  el('canvas').innerHTML=`<section class="sheet"><span class="cap">Из ТЗ</span><h3>Исходный чертёж</h3>${safeUrl(v.drawing?.image)?preview(v.drawing):'<p>Требуется фрагмент чертежа</p>'}</section><section class="sheet"><span class="cap">Границы отделки</span><h3>${esc(v.title)}</h3><p>${esc([board.scene,board.version].filter(Boolean).join(' · '))}</p><div class="map">${safeUrl(v.image)?`<button class="swatch" data-image="${esc(v.image)}"><img src="${esc(v.image)}" alt="${esc(v.title)}"></button>`:'Требуется вид из актуальной MAX-сцены'}${pins.join('')}</div></section><div>${cards.join('')}</div><svg id="wires" aria-hidden="true"></svg>`;
+  if(fitted)fitBoard();
+  requestAnimationFrame(drawWires);
+ }
+ function placementsFor(m) {
+  const board=data.scene_board;if(!board)return '';
+  const links=[];
+  for(const v of board.views)for(const pin of v.pins){
+   const spot=board.surfaces.find(s=>s.id===pin.surface_id);
+   if(spot?.material_id===m.id)links.push(`<button class="jump" type="button" data-view="${esc(v.id)}" data-surface="${esc(spot.id)}">${esc(v.zone)} · ${esc(v.title)} · ${esc(spot.label)} ↗</button>`);
+  }
+  return links.length?`<details class="placements"><summary>Где применяется (${links.length})</summary><div class="links">${links.join('')}</div></details>`:'';
+ }
+ function render() {
+  const q=el('query').value.trim().toLocaleLowerCase();
+  const zone=el('zone').value;
+  if(boardMode){renderBoard(q,zone);return;}
+  const matches=data.cards.filter(m=>(!zone||m.zones.includes(zone)||m.zones.includes('Все интерьеры'))&&(!q||[m.code,m.title,...m.zones,...m.candidates.map(c=>c.title)].join(' ').toLocaleLowerCase().includes(q)));
+  syncCounts(matches);
+  const cards=matches.filter(m=>filter==='all'||category(m)===filter);
+  el('count').textContent=`${cards.length} из ${data.cards.length}`;
+  el('items').innerHTML=cards.map(m=>{
+   const decision=materialFields(m);
+   const previews=materialPreviews(m);
+   const candidateLinks=m.candidates.filter(c=>!m.previews.some(p=>p.url===c.url||p.candidate_id===c.id)).map(c=>sourceLink(c.url,c.title)).join('');
+   const options=(m.candidates.length>1||(m.sample_revision&&m.candidates.length))?`<label>Вариант<select name="candidate">${option('',decision.candidate||'','Предложить замену…')}${m.candidates.map(c=>option(c.id,decision.candidate,c.title)).join('')}</select></label>`:'';
+   const title=m.title.startsWith(m.brief_code+' · ')?m.title.slice(m.brief_code.length+3):m.title;
+    const detail=`<div>
+      <div><h2>${esc(title)}</h2><p class="zone">${esc([...m.zones,m.surface].filter(Boolean).join(" · "))}</p><div class="refs">${m.references.map(ref=>sourceLink(ref.href,ref.label)).join("")}</div></div>
+      <div><div class="previews">${previews||`<div class="missing"><p>Образец пока не подтверждён</p><p class="notice">${esc(m.preview_note||'Данные отделки и её расположение указаны в ТЗ.')}</p></div>`}</div>${previews&&m.preview_note?`<p class="notice" style="margin-top:8px">${esc(m.preview_note)}</p>`:''}${candidateLinks?`<div class="links">${candidateLinks}</div>`:''}</div>
+    </div>${placementsFor(m)}${plan(m.implementation,cards.length===1)}<details class="requirements" open><summary>Требования и решение</summary><div class="detail-inner"><p><strong>По ТЗ</strong> · ${esc(m.requirement||m.preview_note||m.proposal)}</p><p class="notice">${esc(m.scene_binding)}</p>
+      ${`<form class="comment" data-id="${esc(m.id)}">${options}${m.sample_revision?statusSelect('sample_status',decision.sample_status,'Решение по образцу'):''}<label>${m.sample_revision?"Решение или комментарий":"Вопрос по исходнику"}<textarea name="comment" placeholder="Ваш вариант или уточнение">${esc(decision.comment||'')}</textarea></label><div class="controls"><button class="action">${m.sample_revision?"Сохранить решение":"Сохранить вопрос"}</button><p class="status" role="status"></p></div></form>`}
+    </div></details>`;
+    return galleryCard(m,title,decision,detail);
+  }).join('')||'<p>По этому запросу ничего не найдено.</p>';
+ }
+ async function request(url,value) {
+  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
+  const result=await res.json();
+  if(!res.ok)throw Error(result.error);
+  return result;
+ }
+ document.querySelector('main').addEventListener('submit',event=>{
+  event.preventDefault();
+  const form=event.target, fields=new FormData(form), status=form.closest('dialog')&&!form.closest('dialog').open?form.closest('article').querySelector('.quick-status'):form.querySelector('.status');
+  const changes={comment:fields.get('comment')};
+  let key, checkImage;
+  if(form.dataset.place){
+   const board=data.scene_board,spot=board.surfaces.find(s=>s.id===form.dataset.place);
+   const view=board.views.find(v=>v.id===el('board-view').value);
+   const pin=view.pins.find(p=>p.surface_id===spot.id);
+   if(fields.get('placement_status')==='approved'&&(!spot.revision||!spot.binding||spot.question||!board.scene||!board.version||!hasMarker(view,pin))){
+    status.textContent='Сначала уточните границы участка на виде Max.';return;
+   }
+   if(fields.get('placement_status')==='approved'){
+    const images=el('canvas').querySelectorAll('.map img');
+    checkImage=async()=>await visiblePixels(images,[view.image])?'':'Развёртка не открылась. Проверьте изображение вида Max.';
+   }
+   key=placeKey(spot.id);
+   Object.assign(changes,{placement_status:fields.get('placement_status'),placement_revision:spot.revision,material_id:spot.material_id,view_id:view.id,scene:board.scene,scene_version:board.version});
+  }else{
+   const m=data.cards.find(c=>c.id===form.dataset.id);key='01:'+m.id;
+   if(fields.has('candidate'))changes.candidate=fields.get('candidate');
+   if(fields.has('sample_status')){
+    if(fields.get('sample_status')==='approved'&&!hasSample(m,changes.candidate)){
+     status.textContent='Для согласования выберите вариант, для которого показано превью самого материала.';return;
+    }
+    if(fields.get('sample_status')==='approved'){
+     const urls=m.previews.filter(p=>p.candidate_id===changes.candidate&&isMaterialSample(p)).map(p=>p.image);
+     const images=form.closest('article').querySelectorAll('.previews img');
+     checkImage=async()=>await visiblePixels(images,urls)?'':'Превью выбранного материала не открылось. Проверьте изображение образца.';
+    }
+    Object.assign(changes,{sample_status:fields.get('sample_status'),sample_revision:m.sample_revision});
+    }else Object.assign(changes,{sample_status:'revise',sample_revision:null});
+  }
+  if(form.dataset.busy)return;
+  form.dataset.busy='1';const submit=form.querySelector('.action');submit.disabled=true;
+  const quick=form.closest('article')?.querySelector('[data-quick]');if(quick)quick.disabled=true;
+  status.textContent=checkImage?'Проверяю изображение…':'Сохраняю…';
+  saving=saving.then(async()=>{
+   try{
+    const issue=checkImage&&await checkImage();
+    if(issue){status.textContent=issue;return;}
+    if(data.demo){
+     state.values[key]={...state.values[key],...changes};
+     try{sessionStorage.setItem(demoKey(),JSON.stringify(state.values));status.textContent='Сохранено в примере';}
+     catch{status.textContent='Сохранено до обновления страницы';}saved(form,key);
+     return;
+    }
+    state=await request('/api/feedback',{revision:state.revision,key,value:{...(state.values[key]||{}),...changes}});
+    status.textContent='Сохранено';saved(form,key);
+   }catch(error){
+    status.textContent=error.message+' Повторите сохранение.';el('save-state').textContent='Ошибка сохранения';
+    try{state=await fetch('/api/feedback').then(r=>r.json());}catch{/* Keep the draft available for retry. */}
+   }finally{delete form.dataset.busy;submit.disabled=false;if(quick)quick.disabled=false}
+  });
+ });
+ el('board-mode').onclick=()=>setMode(true);el('materials-mode').onclick=()=>setMode(false);
+ el('board-view').onchange=render;el('lines').onchange=drawWires;
+ el('larger').onclick=()=>zoomBoard(scale*1.25);el('smaller').onclick=()=>zoomBoard(scale/1.25);
+ const pan=el('pan');
+ el('fit').onclick=fitBoard;
+ el('expand').onclick=()=>{
+  const expanded=el('board').classList.toggle('expanded');
+  el('expand').textContent=expanded?'Свернуть':'На весь экран';
+  el('expand').setAttribute('aria-pressed',String(expanded));
+  fitBoard();
+ };
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&el('board').classList.contains('expanded')&&!el('zoom').open)el('expand').click();
+ });
+ pan.addEventListener('wheel',e=>{
+  if(e.target.closest('select,textarea,input'))return;
+  e.preventDefault();
+  const rect=pan.getBoundingClientRect();
+  const units=e.deltaMode===1?16:e.deltaMode===2?pan.clientHeight:1;
+  const delta=Math.max(-200,Math.min(200,e.deltaY*units));
+  zoomBoard(scale*Math.exp(-delta*.003),e.clientX-rect.left-pan.clientLeft,e.clientY-rect.top-pan.clientTop);
+ },{passive:false});
+ const contacts=new Map();
+ let moved=false,suppressClick=false;
+ function pointerPosition(event){
+  const rect=pan.getBoundingClientRect();
+  return {x:event.clientX-rect.left-pan.clientLeft,y:event.clientY-rect.top-pan.clientTop};
+ }
+ function gesture(){
+  const [a,b]=contacts.values();
+  return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(b.x-a.x,b.y-a.y)}:{x:a.x,y:a.y,d:0};
+ }
+ pan.onpointerdown=e=>{
+  if((e.button!==0&&e.button!==1)||contacts.size>=2)return;
+  if(e.button===0&&e.target.closest('input,textarea,select,label,a,button:not(.swatch):not(.pin)'))return;
+  if(!contacts.size){moved=false;suppressClick=false;}
+  const point=pointerPosition(e);
+  contacts.set(e.pointerId,{...point,startX:point.x,startY:point.y});
+  // Capture on the original target so a tap still activates its button.
+  e.target.setPointerCapture(e.pointerId);
+  if(contacts.size===2||e.button===1){moved=true;e.preventDefault();}
+ };
+ pan.onpointermove=e=>{
+  const old=contacts.get(e.pointerId);if(!old)return;
+  const point=pointerPosition(e);
+  if(!moved&&Math.hypot(point.x-old.startX,point.y-old.startY)<4)return;
+  moved=true;pan.classList.add('moving');
+  const before=gesture();Object.assign(old,point);const after=gesture();
+  if(before.d&&after.d)zoomBoard(scale*after.d/before.d,before.x,before.y);
+  offsetX+=after.x-before.x;offsetY+=after.y-before.y;fitted=false;paintCamera();
+ };
+ function finishPointer(e){
+  if(!contacts.delete(e.pointerId))return;
+  if(!contacts.size){suppressClick=moved;pan.classList.remove('moving');}
+ }
+ pan.onpointerup=pan.onpointercancel=pan.onlostpointercapture=finishPointer;
+ pan.addEventListener('click',e=>{
+  if(suppressClick&&e.detail){e.preventDefault();e.stopPropagation();suppressClick=false;}
+ },true);
+ pan.ondragstart=e=>e.preventDefault();
+ pan.onkeydown=e=>{
+  if(e.target!==pan)return;
+  if(e.key==='0')fitBoard();
+  else if(['+','=','-'].includes(e.key))zoomBoard(scale*(e.key==='-'?.8:1.25));
+  else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+   const step=60;
+   offsetX+=e.key==='ArrowLeft'?step:e.key==='ArrowRight'?-step:0;
+   offsetY+=e.key==='ArrowUp'?step:e.key==='ArrowDown'?-step:0;
+   fitted=false;paintCamera();
+  }else return;
+  e.preventDefault();
+ };
+ const boardResize=new ResizeObserver(()=>{if(fitted)fitBoard();drawWires()});
+ boardResize.observe(pan);boardResize.observe(el('canvas'));
+ el('canvas').addEventListener('load',drawWires,true);
+ document.querySelector('main').addEventListener('change',e=>{
+  if(e.target.name==='placement_status'){
+    e.target.form.querySelector('.action').textContent=actions[e.target.value]+(e.target.value==='approved'?' границы':'');
+  }
+  if(e.target.name==='candidate'){
+   const form=e.target.form,m=data.cards.find(c=>c.id===form.dataset.id),choice=m?.candidates.find(c=>c.id===e.target.value);
+   if(form.elements.sample_status)form.elements.sample_status.value=choice&&hasSample(m,choice.id)?'approved':'revise';
+   const comment=form.elements.comment;
+   if(!choice){comment.focus();comment.select();}
+   if(choice && comment.value===comment.defaultValue){
+    comment.value=choice.id===m.proposed_candidate?m.proposal:(choice.variant||choice.title);
+    comment.defaultValue=comment.value;
+   }
+  }
+ });
+ document.querySelector('main').addEventListener('click',event=>{
+  const viewLink=event.target.closest('[data-view]');if(viewLink){
+   viewLink.closest('dialog')?.close();el('query').value='';el('zone').value='';setMode(true);el('board-view').value=viewLink.dataset.view;render();
+   const v=data.scene_board.views.find(v=>v.id===viewLink.dataset.view);
+   const idx=v.pins.findIndex(p=>p.surface_id===viewLink.dataset.surface);if(scale<.75)revealPlace('place-'+idx);else el('place-'+idx)?.focus({preventScroll:true});el('board').scrollIntoView({block:'nearest'});return;
+  }
+  const pin=event.target.closest('.pin');if(pin){revealPlace('place-'+pin.dataset.slot);return;}
+  const jump=event.target.closest('[data-material]');if(jump){
+   filter='all';el('query').value='';el('zone').value='';setMode(false);
+   const card=el(jump.dataset.material);card.querySelector('.requirements').open=true;card.scrollIntoView({block:"center"});card.querySelector("dialog").showModal();return;
+  }
+  const button=event.target.closest('[data-image]');
+  if(!button)return;
+  if(!button.dataset.image)return;
+  const img=el('zoom').querySelector('img');
+  img.src=button.dataset.image;
+  img.alt=button.querySelector('img').alt;
+  el('zoom').showModal();
+ });
+ async function showReview(id) {
+  const status=el('review-status');
+  for(let n=0;n<151;n++){
+   const jobs=await fetch('/api/jobs').then(r=>r.json());
+   const job=jobs.find(item=>item.id===id);
+   if(!job)return;
+   if(job.status==='running'){
+    status.textContent='Пересмотр выполняется…';
+    await new Promise(r=>setTimeout(r,2000));
+    continue;
+   }
+   status.innerHTML=job.status==='error'?esc(job.error):
+    `<p>${job.stale?'Ответ относится к прежней редакции замечаний.':'Замечания пересмотрены.'}</p>`+
+    job.result.map(item=>`<p><a href="#${esc(item.item_id)}">${esc(item.item_id)}</a> · ${esc(item.summary)} ${esc(item.next_step)}</p>`).join('');
+   return;
+  }
+  status.textContent='Пересмотр занимает больше времени. Обновите страницу, чтобы увидеть статус.';
+ }
+ el('review').onclick=async()=>{
+  const button=el('review');
+  button.disabled=true;
+  try{await saving;const job=await request('/api/review',{revision:state.revision});await showReview(job.id);}
+  catch(error){el('review-status').textContent=error.message;}
+  finally{button.disabled=false;}
+ };
+ async function start(){
+  data={"project": "Лобби · пример", "demo": true, "scene_board": {"scene": "Пример вида сцены", "version": "демо", "views": [{"id": "lobby-floor", "zone": "Лобби", "title": "План пола", "image": "./demo-layout.svg", "drawing": {"kind": "Условный чертёж", "title": "Лист A-01 · пример", "image": "./demo-sheet.svg", "url": "./demo-sheet.svg"}, "pins": [{"surface_id": "floor-field", "x": 42, "y": 42}, {"surface_id": "floor-entry", "x": 73, "y": 74}]}, {"id": "lobby-wall-a", "zone": "Лобби", "title": "Развёртка A · стена у входа", "image": "./demo-wall-layout.svg", "drawing": {"kind": "Условный чертёж", "title": "Лист A-02 · пример", "image": "./demo-wall-sheet.svg", "url": "./demo-wall-sheet.svg"}, "pins": [{"surface_id": "wall-lower", "x": 36, "y": 67}]}], "surfaces": [{"id": "wall-lower", "material_id": "DEMO-P1", "label": "Нижняя панель стены", "binding": "Wall A / ID 3", "revision": "lower-r2", "proposal": "Применить DEMO-P1 в пределах выделенной зоны «Нижняя панель стены»."}, {"id": "floor-field", "material_id": "DEMO-T1", "label": "Основное поле", "binding": "Floor / ID 1", "revision": "field-r1", "proposal": "Применить DEMO-T1 в пределах выделенной зоны «Основное поле»."}, {"id": "floor-entry", "material_id": "DEMO-T1", "label": "У входа", "binding": "Floor / ID 2", "revision": "entry-r1", "proposal": "Применить DEMO-T1 в пределах выделенной зоны «У входа»."}]}, "cards": [{"id": "DEMO-T1", "code": "T1", "brief_code": "T1", "title": "Матовая плитка 300 × 600 мм", "zones": ["Лобби"], "surface": "Пол", "references": [{"label": "Нейтральные данные примера", "href": "/data.json"}], "previews": [{"image": "./stone.svg", "kind": "Демонстрационная схема", "role": "demo", "candidate_id": "tile-a", "title": "Условный рисунок поверхности", "url": "./stone.svg"}], "sample_revision": "tile-r1", "candidates": [{"id": "tile-a", "title": "Матовая плитка", "url": "./stone.svg"}], "implementation": {"base": "Библиотечная основа керамогранита и отдельный материал затирки.", "layout": "FloorGenerator Standard. Размер 600 × 300 мм, прямые ряды, смещение 0, шов 3 мм. Все параметры условны.", "mapping": "UV1 на целую плитку. Проверить направление и высоту затирки.", "image_generation": "На первом проходе не запланирована."}, "proposal": "Уложить матовую плитку 300 × 600 мм прямыми рядами со швом 3 мм.", "scene_binding": "", "proposed_candidate": "tile-a", "requirement": "Матовая плитка 300 × 600 мм; прямые ряды и шов 3 мм."}, {"id": "DEMO-P1", "code": "P1", "brief_code": "P1", "title": "Матовая краска · шалфейный", "zones": ["Лобби"], "surface": "Нижняя панель стены у входа", "references": [{"label": "Развёртка A · лист A-02", "href": "./demo-wall-sheet.svg"}], "previews": [{"image": "./demo-paint.svg", "kind": "Образец краски", "role": "demo", "title": "Шалфейный", "candidate_id": "paint-sage"}], "sample_revision": "paint-r1", "candidates": [{"id": "paint-sage", "title": "Матовая шалфейная краска", "url": "./demo-paint.svg"}], "proposal": "Окраска нижней панели стены по обе стороны дверного проёма.", "scene_binding": "Wall A / ID 3", "proposed_candidate": "paint-sage", "requirement": "Шалфейная краска на нижней панели стены."}, {"id": "DEMO-WC", "code": "WC", "brief_code": "WC", "title": "Акцентное стеновое покрытие", "zones": ["Кафе"], "surface": "Стена", "references": [{"label": "Нейтральные данные примера", "href": "/data.json"}], "previews": [], "preview_note": "Нужен образец покрытия или лист с рисунком.", "candidates": [], "implementation": {"base": "Основу выбрать по фактическому носителю после получения образца.", "layout": "FloorGenerator не нужен. Ширина полотна пока неизвестна.", "mapping": "Развёртка стены. Масштаб и тип совмещения уточнить по паспорту.", "image_generation": "План зависит от наличия исходной карты рисунка."}, "proposal": "Получить образец покрытия и подобрать вариант по его рисунку до назначения на стену.", "scene_binding": "", "requirement": "Уточнить рисунок акцентного покрытия по образцу."}]};state={revision:0,values:{}};
+  el('modes').hidden=!data.scene_board;
+  el('save-state').textContent=data.demo?'Демо · в этой вкладке':'Решения проекта';
+  el('materials-mode').innerHTML+=' <sup>'+data.cards.length+'</sup>';
+  el('board-mode').innerHTML+=' <sup>'+(data.scene_board?.views?.length||0)+'</sup>';
+  el('project').textContent=data.project||'';
+  el('project').hidden=!data.project;
+  const results=safeUrl(data.results_url);
+  if(results){const link=el('results-nav').querySelector('a');link.href=results;if(data.results_label)link.textContent=data.results_label;el('results-nav').hidden=false;}
+  el('demo-note').hidden=!data.demo;
+  if(data.demo&&data.scene_board){
+   el('demo-note').textContent='Пример. Можно попробовать согласование материала и отдельных участков. Решения сохраняются в этой вкладке.';
+   try{state.values=JSON.parse(sessionStorage.getItem(demoKey()))||{};}catch{state.values={};}
+  }
+  el('review-panel').hidden=!!data.demo||data.review_enabled===false;
+  const params=new URLSearchParams(location.search);
+  const zones=[...new Set([...data.cards.flatMap(m=>m.zones),...(data.scene_board?.views||[]).map(v=>v.zone)])].filter(z=>z!=='Все интерьеры');
+  el('zone').innerHTML+=zones.map(z=>option(z,params.get('zone'))).join('');
+  el('query').value=params.get('search')||'';
+  el('query').oninput=el('zone').onchange=render;
+  setMode(!!data.scene_board&&(params.has('view')||params.has('surface')||params.get('mode')==='board'));
+  if(boardMode){
+   if(params.has('surface')&&!params.has('view')){const v=data.scene_board.views.find(v=>v.pins.some(p=>p.surface_id===params.get('surface')));if(v){el('board-view').value=v.id;render();}}
+   if(data.scene_board.views.some(v=>v.id===params.get('view'))){el('board-view').value=params.get('view');render();}
+   fitBoard();
+   const selected=data.scene_board.views.find(v=>v.id===el('board-view').value);
+   const slot=selected?.pins.findIndex(pin=>pin.surface_id===params.get('surface'));
+   if(slot>=0)revealPlace('place-'+slot);
+  }
+  if(data.demo||data.review_enabled===false)return;
+  const jobs=await fetch('/api/jobs').then(r=>r.json());
+  if(jobs.length)void showReview(jobs.at(-1).id);
+ }
+ start().catch(()=>{el('items').textContent='Не удалось загрузить материалы. Обновите страницу.';});
+</script>
+</body>
+</html>

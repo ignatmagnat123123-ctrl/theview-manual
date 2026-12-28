@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="966" viewBox="0 0 640 966" role="img" aria-labelledby="title">
+  <title id="title">Hunyuan 3.6 · Схема китайских обозначений</title>
+  <style>text{font:19px 'Segoe UI',Arial,sans-serif;fill:#28332f}.zh{font-family:'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif;fill:#285948}.section{font-size:18px;font-weight:500;fill:#3a6556}</style>
+  <rect width="640" height="100%" fill="#f3f5f1"/>
+  <text x="30" y="46" style="font-size:29px;font-weight:500;letter-spacing:-.7px">Hunyuan 3.6</text>
+  <text x="609" y="44" text-anchor="end" style="font-size:16px;fill:#51645c">中文   /   Схема с переводом</text>
+  <text class="section" x="30" y="106">01     Вход по почте</text>
+  <rect x="22" y="119" width="596" height="121" rx="14" fill="#fff"/>
+  <text class="zh" lang="zh-CN" x="42" y="149">登录</text><text x="222" y="149">Войти</text>
+  <path d="M40 161H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="186">邮箱</text><text x="222" y="186">Электронная почта</text>
+  <path d="M40 198H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="223">获取验证码</text><text x="222" y="223">Получить код</text>
+  <text class="section" x="30" y="290">02     Модель по фото</text>
+  <rect x="22" y="303" width="596" height="232" rx="14" fill="#fff"/>
+  <text class="zh" lang="zh-CN" x="42" y="333">图生3D</text><text x="222" y="333">Создать 3D по фото</text>
+  <path d="M40 345H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="370">单图   /   多视图</text><text x="222" y="370">Один вид   /   Несколько видов</text>
+  <path d="M40 382H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="407">正面   /   背面</text><text x="222" y="407">Спереди   /   Сзади</text>
+  <path d="M40 419H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="444">左侧   /   右侧</text><text x="222" y="444">Слева   /   Справа</text>
+  <path d="M40 456H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="481">顶部   /   底部</text><text x="222" y="481">Сверху   /   Снизу</text>
+  <path d="M40 493H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="518">左前   /   右前</text><text x="222" y="518">Спереди под 45° слева   /   справа</text>
+  <text class="section" x="30" y="585">03     Сетка и материал</text>
+  <rect x="22" y="598" width="596" height="158" rx="14" fill="#fff"/>
+  <text class="zh" lang="zh-CN" x="42" y="628">面数</text><text x="222" y="628">Число полигонов</text>
+  <path d="M40 640H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="665">白模</text><text x="222" y="665">Геометрия без текстур</text>
+  <path d="M40 677H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="702">贴图分辨率</text><text x="222" y="702">Разрешение текстур</text>
+  <path d="M40 714H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="739">金属度   /   粗糙度</text><text x="222" y="739">Металличность   /   Шероховатость</text>
+  <text class="section" x="30" y="806">04     После генерации</text>
+  <rect x="22" y="819" width="596" height="121" rx="14" fill="#fff"/>
+  <text class="zh" lang="zh-CN" x="42" y="849">组件拆分</text><text x="222" y="849">Разделить на детали</text>
+  <path d="M40 861H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="886">UV 展开</text><text x="222" y="886">Сделать UV-развёртку</text>
+  <path d="M40 898H600" stroke="#edf0eb"/>
+  <text class="zh" lang="zh-CN" x="42" y="923">下载</text><text x="222" y="923">Скачать модель</text>
+</svg>

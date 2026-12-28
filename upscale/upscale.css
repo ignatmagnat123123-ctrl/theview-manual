@@ -1,0 +1,39 @@
+#sketch{background-image:url(../chapters.png)}
+#sketch.film{background-image:url(../vibe/chapters.png)}
+.picture{position:relative;overflow:hidden;border-radius:12px;background:var(--soft);aspect-ratio:3/2}
+.picture img{display:block;width:100%;height:auto}
+.picture button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:32px;height:32px;box-shadow:0 2px 6px #0005;border:1px solid white;color:white;background:#2c372bda;font-size:13px;font-weight:650}
+.picture button[aria-pressed=true]{color:var(--accent);background:white;outline:2px solid var(--active)}
+.detail{margin-top:13px;background-image:url(cover.png);background-repeat:no-repeat;background-size:1536px 1024px;height:156px;border-radius:12px}
+.square{position:absolute;box-shadow:inset 0 0 0 1px #fff9;pointer-events:none}
+.square.active{box-shadow:inset 0 0 0 3px #f7e0a2;background:#ffd89013}
+.square.active:before{content:'';position:absolute;inset:0;box-shadow:0 0 0 900px #0f190f69}
+.picture .index{opacity:.9;border-radius:8px}
+.picture .index[aria-pressed=true]{background:#ffdf92;color:#332c19;outline-color:#7f6f43}
+.boardLink{display:inline-flex;margin-top:16px;justify-content:center;text-align:center}
+.pair>label{margin-bottom:0}
+#demo .hint{margin-top:10px}
+.row{overflow-wrap:anywhere}
+.row span:first-child{min-width:0}
+.bar .brand{font-weight:550}
+#demo .primary:hover{color:#fff}
+.promptBox mark{background:var(--pale);color:var(--ink)}
+.panel .promptCopy{flex-shrink:0}
+#demo .switch button{min-width:0}
+.stack{border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.stack summary{padding:10px 12px;background:var(--soft)}
+.stack details{margin:0;padding:0;border-top:none}
+.stack button{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.stack button[aria-pressed=true]{background:var(--pale)}
+.stack svg{width:20px;flex-shrink:0}
+.stack img{width:40px;height:32px;object-fit:cover;border-radius:4px}
+.stack small{margin-left:auto}
+.stack>div{padding:12px 16px}
+:focus-visible{outline-offset:1px}
+@media(max-width:480px){
+  .picture button{height:28px;width:28px;font-size:12px}
+  .stack button{padding:8px;gap:6px;flex-wrap:wrap}
+  .stack small{margin-left:0}
+  .promptBox>div{gap:6px}
+  #demo .switch button{font-size:12px}
+}
